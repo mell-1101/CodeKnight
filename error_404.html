@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>404 | CodeKnight</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --stone:#1C1917;
+    --card:#2A2521;
+    --bronze:#C9974B;
+    --torch:#D9752D;
+    --success:#5A7A5A;
+    --danger:#8B2E2E;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Inter,sans-serif;
+
+    background:
+    linear-gradient(rgba(28,25,23,.80),rgba(28,25,23,.95)),
+    url("https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1920&q=80");
+
+    background-size:cover;
+    background-position:center;
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+}
+
+.container{
+
+    text-align:center;
+
+    width:90%;
+    max-width:700px;
+}
+
+.error{
+
+    font-size:8rem;
+
+    font-family:Cinzel,serif;
+
+    color:var(--bronze);
+
+    text-shadow:0 0 20px rgba(201,151,75,.35);
+}
+
+h1{
+
+    font-family:Cinzel,serif;
+
+    margin-bottom:15px;
+
+    font-size:2.4rem;
+}
+
+p{
+
+    color:#c8c0b7;
+
+    line-height:1.8;
+
+    font-size:1.05rem;
+
+    margin-bottom:40px;
+}
+
+.btn{
+
+    display:inline-block;
+
+    padding:15px 35px;
+
+    background:var(--torch);
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:10px;
+
+    transition:.3s;
+}
+
+.btn:hover{
+
+    transform:translateY(-3px);
+
+    background:#e88338;
+}
+
+.quote{
+
+    margin-top:50px;
+
+    color:#9f958a;
+
+    font-style:italic;
+}
+
+.swords{
+
+    font-size:60px;
+
+    margin-bottom:15px;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="swords">
+⚔️
+</div>
+
+<div class="error">
+404
+</div>
+
+<h1>The Path Has Been Lost</h1>
+
+<p>
+The page you're looking for has vanished into the mist.
+Perhaps a dragon carried it away... or maybe this quest never existed.
+</p>
+
+<a href="/" class="btn">
+Return to the Kingdom
+</a>
+
+<div class="quote">
+"Not every road leads to glory."
+</div>
+
+</div>
+
+</body>
+</html>

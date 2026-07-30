@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeKnight | Login</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --stone:#1C1917;
+    --card:#2A2521;
+    --bronze:#C9974B;
+    --torch:#D9752D;
+    --success:#5A7A5A;
+    --danger:#8B2E2E;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Inter,sans-serif;
+    background:
+        linear-gradient(rgba(28,25,23,.85),rgba(28,25,23,.9)),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=80");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    color:white;
+}
+
+.card{
+
+    width:400px;
+    max-width:90%;
+
+    background:rgba(42,37,33,.92);
+    backdrop-filter:blur(8px);
+
+    padding:40px;
+
+    border-radius:18px;
+
+    border:1px solid rgba(201,151,75,.3);
+
+    box-shadow:
+    0 0 25px rgba(0,0,0,.5);
+}
+
+.logo{
+
+    text-align:center;
+    font-size:42px;
+
+    margin-bottom:10px;
+}
+
+h1{
+
+    text-align:center;
+
+    font-family:Cinzel,serif;
+
+    color:var(--bronze);
+
+    margin-bottom:8px;
+}
+
+.subtitle{
+
+    text-align:center;
+
+    color:#cfc4b7;
+
+    margin-bottom:35px;
+
+    font-size:.95rem;
+}
+
+.input-group{
+
+    margin-bottom:22px;
+}
+
+label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    color:var(--bronze);
+}
+
+input{
+
+    width:100%;
+
+    padding:14px;
+
+    border-radius:10px;
+
+    border:1px solid #555;
+
+    background:#1f1b18;
+
+    color:white;
+
+    font-size:15px;
+
+    transition:.3s;
+}
+
+input:focus{
+
+    outline:none;
+
+    border-color:var(--torch);
+
+    box-shadow:0 0 12px rgba(217,117,45,.4);
+}
+
+button{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    background:var(--torch);
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+button:hover{
+
+    background:#eb8439;
+
+    transform:translateY(-2px);
+}
+
+.extra{
+
+    margin-top:22px;
+
+    text-align:center;
+
+    color:#b5aca3;
+}
+
+.extra a{
+
+    color:var(--bronze);
+
+    text-decoration:none;
+}
+
+.extra a:hover{
+
+    color:white;
+}
+
+.divider{
+
+    margin:25px 0;
+
+    text-align:center;
+
+    color:#777;
+
+    position:relative;
+}
+
+.divider::before,
+.divider::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:35%;
+
+    height:1px;
+
+    background:#555;
+
+    top:50%;
+}
+
+.divider::before{
+
+    left:0;
+}
+
+.divider::after{
+
+    right:0;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+<div class="logo">⚔</div>
+
+<h1>CodeKnight</h1>
+
+<p class="subtitle">
+Continue your journey and level up.
+</p>
+
+<form method="POST">
+
+<div class="input-group">
+<label>Username</label>
+<input
+type="text"
+name="username"
+placeholder="Enter your username"
+required>
+</div>
+
+<div class="input-group">
+<label>Password</label>
+<input
+type="password"
+name="password"
+placeholder="Enter your password"
+required>
+</div>
+
+<button type="submit">
+Enter the Kingdom
+</button>
+
+</form>
+
+<div class="divider">
+OR
+</div>
+
+<div class="extra">
+
+Don't have an account?
+
+<a href="/register">
+Create one
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

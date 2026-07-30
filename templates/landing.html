@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeKnight</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --stone:#1C1917;
+    --card:#2A2521;
+    --bronze:#C9974B;
+    --torch:#D9752D;
+    --success:#5A7A5A;
+    --danger:#8B2E2E;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:var(--stone);
+    color:#f4efe7;
+    font-family:'Inter',sans-serif;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+header{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    backdrop-filter:blur(12px);
+    background:rgba(28,25,23,.92);
+    border-bottom:1px solid rgba(201,151,75,.2);
+    z-index:100;
+}
+
+nav{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+}
+
+.logo{
+    font-family:"Cinzel",serif;
+    font-size:1.8rem;
+    color:var(--bronze);
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav li{
+    color:#d9d1c8;
+    transition:.3s;
+}
+
+nav li:hover{
+    color:var(--bronze);
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:100px 20px;
+}
+
+.hero-content{
+    max-width:800px;
+}
+
+.hero h1{
+    font-family:"Cinzel",serif;
+    font-size:4rem;
+    color:var(--bronze);
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:1.15rem;
+    color:#c6beb5;
+    line-height:1.8;
+    margin-bottom:40px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:15px 35px;
+    border-radius:10px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.primary{
+    background:var(--torch);
+    color:white;
+}
+
+.primary:hover{
+    background:#e8843b;
+    transform:translateY(-3px);
+}
+
+.secondary{
+    border:2px solid var(--bronze);
+    color:var(--bronze);
+}
+
+.secondary:hover{
+    background:var(--bronze);
+    color:var(--stone);
+}
+
+.features{
+    max-width:1200px;
+    margin:auto;
+    padding:80px 20px;
+}
+
+.section-title{
+    text-align:center;
+    font-family:"Cinzel",serif;
+    color:var(--bronze);
+    margin-bottom:50px;
+    font-size:2.5rem;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:var(--card);
+    padding:30px;
+    border-radius:16px;
+    border:1px solid rgba(201,151,75,.15);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:var(--bronze);
+}
+
+.card h3{
+    color:var(--bronze);
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#c6beb5;
+    line-height:1.6;
+}
+
+.status{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+.badge{
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:.8rem;
+}
+
+.success{
+    background:rgba(90,122,90,.25);
+    color:var(--success);
+}
+
+.danger{
+    background:rgba(139,46,46,.25);
+    color:var(--danger);
+}
+
+footer{
+    text-align:center;
+    padding:40px;
+    color:#9b9288;
+    border-top:1px solid rgba(201,151,75,.15);
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2.8rem;
+}
+
+nav ul{
+    display:none;
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+
+<nav>
+
+<div class="logo">⚔ CodeKnight</div>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">Quests</a></li>
+<li><a href="#">Leaderboard</a></li>
+<li><a href="#">Dashboard</a></li>
+</ul>
+
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>Forge Your Coding Legacy</h1>
+
+<p>
+Transform every commit, solved bug, and completed project into experience points.
+Level up your programming journey like a true knight.
+</p>
+
+<div class="buttons">
+
+<a href="#" class="btn primary">Start Adventure</a>
+
+<a href="#" class="btn secondary">Learn More</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="features">
+
+<h2 class="section-title">Knight Abilities</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>⚔ Earn XP</h3>
+<p>
+Gain experience from Git commits, coding sessions, and completing programming challenges.
+</p>
+
+<div class="status">
+<span class="badge success">Available</span>
+</div>
+
+</div>
+
+<div class="card">
+<h3>🏆 Rank Up</h3>
+<p>
+Unlock new titles, badges, and achievements as your skills grow.
+</p>
+
+<div class="status">
+<span class="badge success">Coming Soon</span>
+</div>
+
+</div>
+
+<div class="card">
+<h3>🔥 Daily Quests</h3>
+<p>
+Receive coding missions every day to stay consistent and build strong habits.
+</p>
+
+<div class="status">
+<span class="badge danger">Locked</span>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 CodeKnight • Built for Developers
+
+</footer>
+
+</body>
+</html>
