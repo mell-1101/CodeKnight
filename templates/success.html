@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Successful | CodeKnight</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --stone:#1C1917;
+    --card:#2A2521;
+    --bronze:#C9974B;
+    --torch:#D9752D;
+    --success:#5A7A5A;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:var(--stone);
+    font-family:Inter,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    color:white;
+}
+
+.card{
+    width:420px;
+    max-width:90%;
+    background:var(--card);
+    padding:45px;
+    border-radius:18px;
+    text-align:center;
+    border:1px solid rgba(201,151,75,.25);
+    box-shadow:0 15px 40px rgba(0,0,0,.45);
+}
+
+.icon{
+    width:90px;
+    height:90px;
+    margin:0 auto 25px;
+    border-radius:50%;
+    background:rgba(90,122,90,.2);
+    color:var(--success);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:42px;
+    border:2px solid var(--success);
+}
+
+h1{
+    font-family:Cinzel,serif;
+    color:var(--bronze);
+    margin-bottom:15px;
+}
+
+p{
+    color:#d0c8bf;
+    line-height:1.7;
+    margin-bottom:35px;
+}
+
+a{
+    display:inline-block;
+    padding:14px 34px;
+    background:var(--torch);
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+    font-weight:600;
+    transition:.3s;
+}
+
+a:hover{
+    background:#e88338;
+    transform:translateY(-2px);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="icon">✓</div>
+
+<h1>Welcome, Knight!</h1>
+
+<p>
+Your account has been created successfully.<br>
+Your adventure begins now.
+</p>
+
+<a href="/login">
+Go to Login
+</a>
+
+</div>
+
+</body>
+</html>
