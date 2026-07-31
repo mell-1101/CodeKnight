@@ -1,7 +1,8 @@
-from flask import Flask,render_template,redirect,jsonify,json
+from flask import Flask,render_template,redirect,jsonify,json,url_for,request
 from flask_sqlalchemy import SQLAlchemy
+from werkzeug.security import generate_password_hash, check_password_hash
 import os
-
+from sqlalchemy.exc import IntegrityError
 
 
 app=Flask(__name__)
@@ -24,7 +25,7 @@ class User(db.Model):
          xp=db.Column(db.Integer)
          level=db.Column(db.Integer)
          coin=db.Column(db.Integer)
-         quests = db.relationship("UserQuest", back_populates="user")
+         quests = db.relationship("User_Quest", back_populates="user")
 
 
 class Quest(db.Model):
@@ -35,12 +36,12 @@ class Quest(db.Model):
       xp_reward=db.Column(db.Integer,default=0)
       coin_reward=db.Column(db.Integer,default=0)
       created_at=db.Column(db.DateTime,default=db.func.now())
-      users = db.relationship("UserQuest", back_populates="quest")
+      users = db.relationship("User_Quest", back_populates="quest")
 
 
 
 class User_Quest(db.Model):
-      __tablename__ = "user_quests"
+      __tablename__ = "User_Quests"
 
       id = db.Column(db.Integer, primary_key=True)
 
@@ -86,16 +87,35 @@ def landing():
     return render_template("landing.html")
     
 @app.errorhandler(404)
-def error():
-       return render_template("error_404.html")
+def error(e):
+       return render_template("error_404.html"),404
 
 @app.route("/login")
 def login():
       return render_template("login.html")
 
-@app.route("/register")
+@app.route("/register",methods=["POST","GET"])
 def register():
-      pass
+      if request.method=="POST":
+            try:
+                  username=request.form["username"].strip().lower()
+                  password=request.form["password"].strip()
+                  email=request.form["email"].strip()
+                  hashpass=generate_password_hash(password)
+                  user=User(username=username,
+                  password=hashpass,
+                  email=email)
+                  
+                  db.session.add(user)
+                  db.session.commit()
+                  return render_template("success.html")
+            except IntegrityError as e:
+                  db.session.rollback()
+                  print(e)
+                  return str(e)
+      return render_template("sign_in.html")
+
+      
 
 
 
