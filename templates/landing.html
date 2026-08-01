@@ -7,17 +7,76 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
 
 :root{
     --stone:#1C1917;
     --card:#2A2521;
+    --card-hi:#332D28;
+    --line:rgba(201,151,75,.15);
     --bronze:#C9974B;
     --torch:#D9752D;
     --success:#5A7A5A;
     --danger:#8B2E2E;
+    --amber:#B08A3E;
+}
+.profile_badge{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    background:#2A2521;
+    border:1px solid rgba(201,151,75,.15);
+    padding:6px 16px 6px 6px;
+    border-radius:30px;
+    font-family:'Inter',sans-serif;
+    text-decoration:none;
+    color:inherit;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.profile_badge:hover{
+    border-color:#C9974B;
+    background:#332D28;
+}
+
+.profile_badge .avatar{
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#D9752D,#C9974B);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:"Cinzel",serif;
+    font-weight:700;
+    font-size:.95rem;
+    color:#1C1917;
+    flex-shrink:0;
+}
+
+.profile_badge .info{
+    display:flex;
+    flex-direction:column;
+    line-height:1.2;
+}
+
+.profile_badge .info b{
+    font-size:.88rem;
+    color:#f4efe7;
+    transition:.2s;
+}
+
+.profile_badge:hover .info b{
+    color:#C9974B;
+}
+
+.profile_badge .info span{
+    font-size:.7rem;
+    color:#9b9288;
+    font-family:'JetBrains Mono',monospace;
 }
 
 *{
@@ -28,6 +87,9 @@
 
 body{
     background:var(--stone);
+    background-image:
+        radial-gradient(ellipse 900px 500px at 20% -10%, rgba(217,117,45,.08), transparent),
+        radial-gradient(ellipse 700px 500px at 100% 20%, rgba(201,151,75,.06), transparent);
     color:#f4efe7;
     font-family:'Inter',sans-serif;
 }
@@ -37,6 +99,13 @@ a{
     color:inherit;
 }
 
+::selection{
+    background:var(--torch);
+    color:white;
+}
+
+/* ---------- header ---------- */
+
 header{
     width:100%;
     position:fixed;
@@ -44,7 +113,7 @@ header{
     left:0;
     backdrop-filter:blur(12px);
     background:rgba(28,25,23,.92);
-    border-bottom:1px solid rgba(201,151,75,.2);
+    border-bottom:1px solid var(--line);
     z-index:100;
 }
 
@@ -54,69 +123,118 @@ nav{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:20px;
+    padding:18px 20px;
 }
 
 .logo{
     font-family:"Cinzel",serif;
-    font-size:1.8rem;
+    font-size:1.6rem;
     color:var(--bronze);
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.logo span{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.65rem;
+    color:#9b9288;
+    border:1px solid var(--line);
+    padding:2px 6px;
+    border-radius:5px;
+    letter-spacing:.05em;
 }
 
 nav ul{
     display:flex;
     gap:30px;
     list-style:none;
+    align-items:center;
 }
 
 nav li{
     color:#d9d1c8;
-    transition:.3s;
+    font-size:.95rem;
+    transition:.2s;
 }
 
 nav li:hover{
     color:var(--bronze);
 }
 
+.nav-login{
+    border:1px solid var(--bronze);
+    padding:8px 16px;
+    border-radius:8px;
+    color:var(--bronze) !important;
+}
+
+.nav-login:hover{
+    background:var(--bronze);
+    color:var(--stone) !important;
+}
+
+/* ---------- hero ---------- */
+
 .hero{
-    min-height:100vh;
+    min-height:92vh;
     display:flex;
     justify-content:center;
     align-items:center;
     text-align:center;
-    padding:100px 20px;
+    padding:140px 20px 80px;
 }
 
 .hero-content{
-    max-width:800px;
+    max-width:760px;
+}
+
+.eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.8rem;
+    color:var(--torch);
+    letter-spacing:.08em;
+    margin-bottom:18px;
+    display:inline-block;
+}
+
+.eyebrow::before{
+    content:"git log --author=you ";
+    color:#7a7168;
 }
 
 .hero h1{
     font-family:"Cinzel",serif;
-    font-size:4rem;
+    font-size:3.6rem;
+    line-height:1.15;
     color:var(--bronze);
-    margin-bottom:20px;
+    margin-bottom:22px;
 }
 
 .hero p{
-    font-size:1.15rem;
+    font-size:1.1rem;
     color:#c6beb5;
-    line-height:1.8;
-    margin-bottom:40px;
+    line-height:1.75;
+    margin-bottom:36px;
+    max-width:600px;
+    margin-left:auto;
+    margin-right:auto;
 }
 
 .buttons{
     display:flex;
     justify-content:center;
-    gap:20px;
+    gap:16px;
     flex-wrap:wrap;
+    margin-bottom:50px;
 }
 
 .btn{
-    padding:15px 35px;
+    padding:14px 32px;
     border-radius:10px;
     font-weight:600;
-    transition:.3s;
+    transition:.25s;
+    font-size:.95rem;
 }
 
 .primary{
@@ -126,7 +244,7 @@ nav li:hover{
 
 .primary:hover{
     background:#e8843b;
-    transform:translateY(-3px);
+    transform:translateY(-2px);
 }
 
 .secondary{
@@ -139,47 +257,150 @@ nav li:hover{
     color:var(--stone);
 }
 
-.features{
+.hero-note{
+    font-size:.8rem;
+    color:#7a7168;
+    font-family:'JetBrains Mono',monospace;
+}
+
+/* ---------- stat strip ---------- */
+
+.stats{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:rgba(255,255,255,.015);
+}
+
+.stats-inner{
+    max-width:1000px;
+    margin:auto;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:60px;
+    padding:36px 20px;
+}
+
+.stat{
+    text-align:center;
+}
+
+.stat b{
+    display:block;
+    font-family:"Cinzel",serif;
+    font-size:1.9rem;
+    color:var(--bronze);
+}
+
+.stat span{
+    font-size:.8rem;
+    color:#9b9288;
+}
+
+/* ---------- shared section ---------- */
+
+section{
     max-width:1200px;
     margin:auto;
-    padding:80px 20px;
+    padding:90px 20px;
+}
+
+.section-tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.8rem;
+    color:var(--torch);
+    text-align:center;
+    display:block;
+    margin-bottom:10px;
+    letter-spacing:.05em;
 }
 
 .section-title{
     text-align:center;
     font-family:"Cinzel",serif;
     color:var(--bronze);
-    margin-bottom:50px;
-    font-size:2.5rem;
+    margin-bottom:16px;
+    font-size:2.3rem;
 }
+
+.section-sub{
+    text-align:center;
+    color:#9b9288;
+    max-width:520px;
+    margin:0 auto 55px;
+    line-height:1.6;
+}
+
+/* ---------- how it works ---------- */
+
+.steps{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+    counter-reset:step;
+}
+
+.step{
+    position:relative;
+    padding:30px 26px 26px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+}
+
+.step::before{
+    counter-increment:step;
+    content:"0" counter(step);
+    font-family:'JetBrains Mono',monospace;
+    color:var(--torch);
+    font-size:.85rem;
+    display:block;
+    margin-bottom:14px;
+}
+
+.step h3{
+    color:var(--bronze);
+    margin-bottom:10px;
+    font-size:1.15rem;
+}
+
+.step p{
+    color:#c6beb5;
+    line-height:1.6;
+    font-size:.95rem;
+}
+
+/* ---------- features ---------- */
 
 .grid{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:30px;
+    gap:26px;
 }
 
 .card{
     background:var(--card);
     padding:30px;
     border-radius:16px;
-    border:1px solid rgba(201,151,75,.15);
-    transition:.3s;
+    border:1px solid var(--line);
+    transition:.25s;
 }
 
 .card:hover{
-    transform:translateY(-8px);
+    transform:translateY(-6px);
     border-color:var(--bronze);
 }
 
 .card h3{
     color:var(--bronze);
-    margin-bottom:15px;
+    margin-bottom:12px;
+    font-size:1.2rem;
 }
 
 .card p{
     color:#c6beb5;
     line-height:1.6;
+    font-size:.95rem;
 }
 
 .status{
@@ -189,36 +410,192 @@ nav li:hover{
 }
 
 .badge{
-    padding:6px 12px;
+    padding:5px 12px;
     border-radius:20px;
-    font-size:.8rem;
+    font-size:.75rem;
+    font-family:'JetBrains Mono',monospace;
 }
 
 .success{
     background:rgba(90,122,90,.25);
-    color:var(--success);
+    color:#8fae8f;
+}
+
+.building{
+    background:rgba(201,151,75,.2);
+    color:var(--bronze);
 }
 
 .danger{
     background:rgba(139,46,46,.25);
-    color:var(--danger);
+    color:#d18a8a;
 }
+
+/* ---------- quest preview ---------- */
+
+.quest-wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.quest-copy p{
+    color:#c6beb5;
+    line-height:1.75;
+    margin-bottom:18px;
+}
+
+.quest-copy p:last-child{
+    margin-bottom:0;
+}
+
+.terminal{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    font-family:'JetBrains Mono',monospace;
+    font-size:.85rem;
+}
+
+.terminal-bar{
+    background:var(--card-hi);
+    padding:10px 16px;
+    display:flex;
+    gap:8px;
+    border-bottom:1px solid var(--line);
+}
+
+.dot{
+    width:11px;
+    height:11px;
+    border-radius:50%;
+}
+
+.dot:nth-child(1){background:#8B2E2E;}
+.dot:nth-child(2){background:#B08A3E;}
+.dot:nth-child(3){background:#5A7A5A;}
+
+.terminal-body{
+    padding:22px;
+    line-height:1.9;
+    color:#c6beb5;
+}
+
+.terminal-body .g{color:#8fae8f;}
+.terminal-body .b{color:var(--bronze);}
+.terminal-body .t{color:var(--torch);}
+.terminal-body .dim{color:#6f665d;}
+
+/* ---------- cta ---------- */
+
+.cta{
+    text-align:center;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:70px 30px;
+    margin:0 auto 90px;
+    max-width:1200px;
+}
+
+.cta h2{
+    font-family:"Cinzel",serif;
+    color:var(--bronze);
+    font-size:2rem;
+    margin-bottom:16px;
+}
+
+.cta p{
+    color:#c6beb5;
+    margin-bottom:30px;
+}
+
+/* ---------- footer ---------- */
 
 footer{
-    text-align:center;
-    padding:40px;
-    color:#9b9288;
-    border-top:1px solid rgba(201,151,75,.15);
+    border-top:1px solid var(--line);
+    padding:50px 20px 30px;
 }
 
-@media(max-width:768px){
+.footer-inner{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:30px;
+    margin-bottom:30px;
+}
+
+.footer-brand{
+    font-family:"Cinzel",serif;
+    color:var(--bronze);
+    font-size:1.3rem;
+    margin-bottom:10px;
+}
+
+.footer-brand + p{
+    color:#9b9288;
+    font-size:.9rem;
+    max-width:280px;
+    line-height:1.6;
+}
+
+.footer-links{
+    display:flex;
+    gap:60px;
+    flex-wrap:wrap;
+}
+
+.footer-col h4{
+    color:#d9d1c8;
+    font-size:.85rem;
+    margin-bottom:14px;
+}
+
+.footer-col ul{
+    list-style:none;
+}
+
+.footer-col li{
+    margin-bottom:9px;
+}
+
+.footer-col a{
+    color:#9b9288;
+    font-size:.88rem;
+}
+
+.footer-col a:hover{
+    color:var(--bronze);
+}
+
+.footer-bottom{
+    text-align:center;
+    color:#7a7168;
+    font-size:.82rem;
+    padding-top:24px;
+    border-top:1px solid var(--line);
+}
+
+@media(max-width:850px){
 
 .hero h1{
-    font-size:2.8rem;
+    font-size:2.6rem;
 }
 
 nav ul{
     display:none;
+}
+
+.steps{
+    grid-template-columns:1fr;
+}
+
+.quest-wrap{
+    grid-template-columns:1fr;
 }
 
 }
@@ -232,13 +609,20 @@ nav ul{
 
 <nav>
 
-<div class="logo">⚔ CodeKnight</div>
+<div class="logo">⚔ CodeKnight <span>v0.4</span></div>
 
 <ul>
-<li><a href="#">Home</a></li>
-<li><a href="#">Quests</a></li>
-<li><a href="#">Leaderboard</a></li>
-<li><a href="#">Dashboard</a></li>
+<li><a href="#how">How it works</a></li>
+<li><a href="{{url_for('contact_us')}}">contact us </a></li>
+<li><a href="{{url_for('about_us')}}">About us</a></li>
+
+{% if username==admin %}
+    <li><a href="{{url_for('admin')}}" class="profile_badge">{{username}}</a></li>
+{% elif username %}
+    <li><a href="{{url_for('user_dashboard')}}" class="profile_badge">{{username}}</a></li>
+{% else %}
+<li><a href="{{url_for('login')}}" class="nav-login">Log in</a></li>
+{% endif %}
 </ul>
 
 </nav>
@@ -249,39 +633,78 @@ nav ul{
 
 <div class="hero-content">
 
+<span class="eyebrow">building in public since 2026</span>
+
 <h1>Forge Your Coding Legacy</h1>
 
 <p>
-Transform every commit, solved bug, and completed project into experience points.
-Level up your programming journey like a true knight.
+Every commit, closed ticket, and 2am bug fix is XP you're already earning —
+CodeKnight just gives it a scoreboard. Connect a repo, pick a class, start climbing.
 </p>
 
 <div class="buttons">
+<a href="{{url_for('register')}}" class="btn primary">Start Adventure</a>
+<a href="#how" class="btn secondary">See how it works</a>
+</div>
 
-<a href="#" class="btn primary">Start Adventure</a>
+<div class="hero-note">no credit card · works with GitHub, GitLab, and local commits</div>
 
-<a href="#" class="btn secondary">Learn More</a>
+</div>
 
+</section>
+
+<div class="stats">
+<div class="stats-inner">
+<div class="stat"><b>1</b><span>developer building this</span></div>
+<div class="stat"><b>340+</b><span>commits tracked in testing</span></div>
+<div class="stat"><b>~15hrs</b><span>a week, nights and weekends</span></div>
+<div class="stat"><b>3</b><span>coffee refills per session</span></div>
+</div>
+</div>
+
+<section id="how">
+
+<span class="section-tag">the loop</span>
+<h2 class="section-title">How It Works</h2>
+<p class="section-sub">No dashboards to babysit. Write code the way you already do — CodeKnight watches the repo and keeps score.</p>
+
+<div class="steps">
+
+<div class="step">
+<h3>Link your repo</h3>
+<p>Point CodeKnight at a GitHub or GitLab project (or a local folder if you're not ready to go public). Takes about a minute, no config files.</p>
+</div>
+
+<div class="step">
+<h3>Code like normal</h3>
+<p>Commits, merged PRs, closed issues, and test runs all quietly turn into XP in the background. You don't have to do anything different.</p>
+</div>
+
+<div class="step">
+<h3>Watch the rank climb</h3>
+<p>Streaks build up, quests unlock, and your title changes as you level — from Apprentice all the way up to whatever comes after "Knight."</p>
 </div>
 
 </div>
 
 </section>
 
-<section class="features">
+<section id="quests">
 
+<span class="section-tag">the abilities</span>
 <h2 class="section-title">Knight Abilities</h2>
+<p class="section-sub">This is what's actually working right now, what I'm still building, and what's still just a note in my todo file.</p>
 
 <div class="grid">
 
 <div class="card">
 <h3>⚔ Earn XP</h3>
 <p>
-Gain experience from Git commits, coding sessions, and completing programming challenges.
+Every commit, coding session, and closed issue feeds your XP bar. Bigger diffs and cleaner commit messages earn a small bonus — I'm still tuning the weights.
 </p>
 
 <div class="status">
-<span class="badge success">Available</span>
+<span class="badge success">live</span>
 </div>
 
 </div>
@@ -289,11 +712,11 @@ Gain experience from Git commits, coding sessions, and completing programming ch
 <div class="card">
 <h3>🏆 Rank Up</h3>
 <p>
-Unlock new titles, badges, and achievements as your skills grow.
+Titles, badges, and cosmetic flair for your profile as you level. The math's done — I'm just designing the badge art before I ship it.
 </p>
 
 <div class="status">
-<span class="badge success">Coming Soon</span>
+<span class="badge building">in progress</span>
 </div>
 
 </div>
@@ -301,11 +724,11 @@ Unlock new titles, badges, and achievements as your skills grow.
 <div class="card">
 <h3>🔥 Daily Quests</h3>
 <p>
-Receive coding missions every day to stay consistent and build strong habits.
+Small, optional missions — "review one open PR," "fix a failing test" — to nudge you toward consistency instead of burnout streaks.
 </p>
 
 <div class="status">
-<span class="badge danger">Locked</span>
+<span class="badge danger">not started</span>
 </div>
 
 </div>
@@ -314,9 +737,82 @@ Receive coding missions every day to stay consistent and build strong habits.
 
 </section>
 
+<section>
+
+<div class="quest-wrap">
+
+<div class="quest-copy">
+<span class="section-tag" style="text-align:left">a peek under the hood</span>
+<h2 class="section-title" style="text-align:left">Reads Your Commits, Not Your Code</h2>
+<p>CodeKnight never sees the contents of your files — it only reads commit metadata: timestamps, message, files touched, lines changed. That's it.</p>
+<p>If that still feels like too much, the local mode keeps everything on your machine and syncs nothing.</p>
+</div>
+
+<div class="terminal">
+<div class="terminal-bar">
+<div class="dot"></div><div class="dot"></div><div class="dot"></div>
+</div>
+<div class="terminal-body">
+<div><span class="dim">$</span> git commit -m "<span class="b">fix off-by-one in leaderboard sort</span>"</div>
+<div><span class="g">✓</span> +14 XP <span class="dim">(bugfix)</span></div>
+<div><span class="dim">$</span> git push origin main</div>
+<div><span class="g">✓</span> streak <span class="t">day 6</span> <span class="dim">→</span> <span class="t">day 7</span></div>
+<div><span class="dim">$</span> <span class="dim">quest "one clean commit" complete</span></div>
+<div><span class="g">✓</span> Rank: Apprentice <span class="dim">→</span> <span class="b">Squire</span></div>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<div class="cta">
+<h2>Your next commit could be your first quest.</h2>
+<p>It's free while it's in beta, and it'll probably stay that way for early knights.</p>
+<a href="{{url_for('register')}}" class="btn primary">Start Adventure</a>
+</div>
+
 <footer>
 
-© 2026 CodeKnight • Built for Developers
+<div class="footer-inner">
+
+<div>
+<div class="footer-brand">⚔ CodeKnight</div>
+<p>A small habit-tracker for people who'd rather play than journal.</p>
+</div>
+
+<div class="footer-links">
+
+<div class="footer-col">
+<h4>Product</h4>
+<ul>
+<li><a href="#how">How it works</a></li>
+<li><a href="#quests">Abilities</a></li>
+
+</ul>
+</div>
+
+<div class="footer-col">
+<h4>Project</h4>
+<ul>
+<li><a href="#">GitHub</a></li>
+<li><a href="{{url_for('contact_us')}}">Report a bug</a></li>
+</ul>
+</div>
+
+<div class="footer-col">
+<h4>Contact</h4>
+<ul>
+<li><a href="#">Email me</a></li>
+<li><a href="#">@codeknightapp</a></li>
+</ul>
+</div>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">© 2026 CodeKnight — built solo, one commit at a time.</div>
 
 </footer>
 
