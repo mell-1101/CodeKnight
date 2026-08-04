@@ -1,126 +1,320 @@
-from flask import Flask,render_template,redirect,jsonify,json,url_for,request
+from flask import Flask, render_template, redirect, jsonify, json, url_for, request, session
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
 import os
 from sqlalchemy.exc import IntegrityError
+from datetime import datetime
+
+app = Flask(__name__)
+file = os.path.dirname(__file__)
+address = os.path.join(file, "dev3_db.sqlite")
+
+app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{address}"
+db = SQLAlchemy(app)
 
 
-app=Flask(__name__)
-file=os.path.dirname(__file__)
-address=os.path.join(file , "dev_db.sqlite")
-
-app.config["SQLALCHEMY_DATABASE_URI"]= f"sqlite:///{address}"
-db=SQLAlchemy(app)
-
-
+app.secret_key = "egyerigyhw9efywegwerjwegwoyhwgwr3gwe5g2y6iyhergeru"
 
 
 class User(db.Model):
-         __tablename__ = "users"
-         id=db.Column(db.Integer,primary_key=True )
-         username=db.Column(db.String(50) , unique=True,nullable=False)
-         password=db.Column(db.String(120),nullable=False)
-         email=db.Column(db.String(60),nullable=False)
-         created_at=db.Column(db.DateTime,default=db.func.now())
-         xp=db.Column(db.Integer)
-         level=db.Column(db.Integer)
-         coin=db.Column(db.Integer)
-         quests = db.relationship("User_Quest", back_populates="user")
+    __tablename__ = "users"
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(50), unique=True, nullable=False)
+    password = db.Column(db.String(120), nullable=False)
+    email = db.Column(db.String(60), nullable=False)
+    created_at = db.Column(db.DateTime, default=db.func.now())
+    xp = db.Column(db.Integer, default=0)
+    level = db.Column(db.Integer, default=1)
+    coin = db.Column(db.Integer, default=0)
+    quests = db.relationship("User_Quest", back_populates="user")
+    nickname=db.Column(db.String(50),unique=True)
 
 
 class Quest(db.Model):
-      __tablename__ = "quests"
-      id=db.Column(db.Integer,primary_key=True)
-      title=db.Column(db.String(50),nullable=False)
-      description=db.Column(db.Text)
-      xp_reward=db.Column(db.Integer,default=0)
-      coin_reward=db.Column(db.Integer,default=0)
-      created_at=db.Column(db.DateTime,default=db.func.now())
-      users = db.relationship("User_Quest", back_populates="quest")
-
+    __tablename__ = "quests"
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(50), nullable=False)
+    description = db.Column(db.Text)
+    xp_reward = db.Column(db.Integer, default=0)
+    coin_reward = db.Column(db.Integer, default=0)
+    created_at = db.Column(db.DateTime, default=db.func.now())
+    users = db.relationship("User_Quest", back_populates="quest")
+    repeatable = db.Column(db.Boolean, default=False)
+    icon = db.Column(db.String(10))
+    difficulty = db.Column(db.String(20))
 
 
 class User_Quest(db.Model):
-      __tablename__ = "User_Quests"
+    __tablename__ = "User_Quests"
 
-      id = db.Column(db.Integer, primary_key=True)
+    id = db.Column(db.Integer, primary_key=True)
 
-      user_id = db.Column(
+    user_id = db.Column(
         db.Integer,
         db.ForeignKey("users.id"),
         nullable=False,
     )
 
-      quest_id = db.Column(
+    quest_id = db.Column(
         db.Integer,
         db.ForeignKey("quests.id"),
         nullable=False,
     )
 
-      completed = db.Column(db.Boolean, default=False)
-      completed_at = db.Column(db.DateTime)
+    completed = db.Column(db.Boolean, default=False)
+    completed_at = db.Column(db.DateTime)
 
-      user = db.relationship("User", back_populates="quests")
-      quest = db.relationship("Quest", back_populates="users")
+    user = db.relationship("User", back_populates="quests")
+    quest = db.relationship("Quest", back_populates="users")
+
 
 class Achievement(db.Model):
-      __tablename__ = "achievements"
-      id=db.Column(db.Integer,primary_key=True)
-      name = db.Column(db.String(100), nullable=False)
-      description=db.Column(db.Text)
-      xp_reward = db.Column(db.Integer, default=0)
-      icon = db.Column(db.String(100))
-      
+    __tablename__ = "achievements"
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    description = db.Column(db.Text)
+    xp_reward = db.Column(db.Integer, default=0)
+    icon = db.Column(db.String(100))
+
+
 with app.app_context():
     db.create_all()
 
-#-----------------data base creation ----------------------------------------
-      
-      
-      
-         
-
+# -----------------data base creation ----------------------------------------
 
 
 @app.route("/")
 def landing():
-    return render_template("landing.html")
-    
+    username=session.get("username")
+    return render_template("landing.html",username=username)
+
+
 @app.errorhandler(404)
 def error(e):
-       return render_template("error_404.html"),404
+    return render_template("error_404.html"), 404
 
-@app.route("/login")
+
+@app.route("/login", methods=["POST", "GET"])
 def login():
-      return render_template("login.html")
+    if request.method == "POST":
+        username = request.form["username"]
+        password = request.form["password"]
+        user = User.query.filter_by(username=username).first()
 
-@app.route("/register",methods=["POST","GET"])
+        if user is None or not check_password_hash(user.password, password):
+            return render_template("login.html", error="Invalid username or password.")
+        session["user_id"] = user.id
+        session["username"] = user.username
+
+        if user.username == "admin":
+            return render_template("admin_dashboard.html")
+        return redirect("user_dashboard")
+
+    return render_template("login.html")
+
+
+@app.route("/register", methods=["POST", "GET"])
 def register():
-      if request.method=="POST":
-            try:
-                  username=request.form["username"].strip().lower()
-                  password=request.form["password"].strip()
-                  email=request.form["email"].strip()
-                  hashpass=generate_password_hash(password)
-                  user=User(username=username,
-                  password=hashpass,
-                  email=email)
-                  
-                  db.session.add(user)
-                  db.session.commit()
-                  return render_template("success.html")
-            except IntegrityError as e:
-                  db.session.rollback()
-                  print(e)
-                  return str(e)
-      return render_template("sign_in.html")
+    if request.method == "POST":
+        try:
+            username = request.form["username"].strip().lower()
+            password = request.form["password"].strip()
+            email = request.form["email"].strip()
+            nickname=request.form["nickname"].strip()
+            hashpass = generate_password_hash(password)
+            user = User(username=username,
+                        password=hashpass,
+                        email=email,
+                        nickname=nickname)
 
-      
-
-
+            db.session.add(user)
+            db.session.commit()
+            return render_template("success.html")
+        except IntegrityError as e:
+            db.session.rollback()
+            print(e)
+            return str(e)
+    return render_template("sign_in.html")
 
 
+@app.route("/logout")
+def log_out():
+    session.clear()
+    return redirect(url_for("landing"))
 
 
-if __name__==("__main__"):
+@app.route("/user_dashboard")
+def user_dashboard():
+
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    user = User.query.get(session["user_id"])
+
+
+    return render_template(
+        "user_dashboard.html",
+        user=user
+    )
+@app.route("/admin_dashboard")
+def admin_dashboard():
+    pass
+
+@app.route("/add_quest",methods=["POST","GET"])
+def add_quest():
+    user = User.query.get(session["user_id"])
+    
+    if request.method=="POST":
+        difficulty = request.form["difficulty"]
+        repeatable = request.form.get("repeatable") == "1"
+        title=request.form["title"]
+        xp=int(request.form["xp"])
+        coin=int(request.form["coin"])
+        description=request.form["description"]
+        icon = request.form["icon"]
+        quest = Quest(
+            title=title,
+            description=description,
+            xp_reward=xp,
+            coin_reward=coin,
+            icon=icon,
+            difficulty=difficulty,
+            repeatable=repeatable
+        )
+        
+        
+        
+
+        db.session.add(quest)
+        db.session.commit()
+        return redirect(url_for("add_quest"))
+    last_quest = Quest.query.order_by(Quest.created_at.desc()).first()
+    return render_template("add_quest.html",user=user, last_quest=last_quest)
+    
+@app.route("/contact_us")
+def contact_us():
+    return render_template("contact_us.html")
+@app.route("/quests", methods=["POST", "GET"])
+def quests():
+
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    if request.method == "POST":
+
+        username = request.form["username"].strip().lower()
+        password = request.form["password"].strip()
+        email = request.form["email"].strip()
+        nickname = request.form["nickname"].strip()
+
+        hashpass = generate_password_hash(password)
+
+        user = User(
+            username=username,
+            password=hashpass,
+            email=email,
+            nickname=nickname
+        )
+
+        quests = Quest.query.all()
+
+        completed_ids = {
+            uq.quest_id
+            for uq in User_Quest.query.filter_by(
+                user_id=user.id,
+                completed=True
+            ).all()
+        }
+
+        return render_template(
+            "quests.html",
+            quests=quests,
+            user=user,
+            completed_ids=completed_ids
+        )
+
+    quests = Quest.query.all()
+    user = User.query.get(session["user_id"])
+
+    completed_ids = {
+        uq.quest_id
+        for uq in User_Quest.query.filter_by(
+            user_id=user.id,
+            completed=True
+        ).all()
+    }
+
+    return render_template(
+        "quests.html",
+        quests=quests,
+        user=user,
+        completed_ids=completed_ids
+    )
+
+@app.route("/completed")
+def completed():
+
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    user = User.query.get(session["user_id"])
+
+    completed_quests = User_Quest.query.filter_by(
+        user_id=user.id,
+        completed=True
+    ).all()
+
+    return render_template(
+        "completed.html",
+        user=user,
+        completed_quests=completed_quests
+    )
+
+@app.route("/completed_quests/<int:quest_id>")
+def completed_quests(quest_id):
+    if "user_id" not in session:
+        return redirect(url_for("login"))
+
+    user = User.query.get(session["user_id"])
+    quest = Quest.query.get_or_404(quest_id)
+    user_quest = User_Quest.query.filter_by(
+    user_id=user.id,
+    quest_id=quest.id
+    ).first()
+
+    if user_quest and user_quest.completed:
+        return redirect(url_for("quests"))
+    
+    if not user_quest:
+        user_quest = User_Quest(
+            user_id=user.id,
+            quest_id=quest.id
+        )
+        db.session.add(user_quest)
+
+    user_quest.completed = True
+    user_quest.completed_at = datetime.utcnow()
+    user.xp += quest.xp_reward
+    user.coin += quest.coin_reward
+    db.session.commit()
+
+    return redirect(url_for("quests"))
+
+
+
+
+@app.route("/Daily")
+def Daily():
+    pass
+
+@app.route("/repetitive")
+def repetitive():
+     return render_template("repetitive.html")
+
+@app.route("/About_us")
+def about_us():
+     return render_template("about_us.html")
+if __name__ == ("__main__"):
     app.run(debug=True)
+
+
