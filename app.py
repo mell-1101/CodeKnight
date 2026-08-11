@@ -5,12 +5,12 @@ import os
 from sqlalchemy.exc import IntegrityError
 from datetime import datetime
 from dotenv import load_dotenv
-
+import requests
 load_dotenv()
 
 app = Flask(__name__)
 file = os.path.dirname(__file__)
-address = os.path.join(file, "dev4_db.sqlite")
+address = os.path.join(file, "dev7_db.sqlite")
 
 app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{address}"
 db = SQLAlchemy(app)
@@ -35,7 +35,36 @@ class User(db.Model):
     nickname=db.Column(db.String(50),unique=True)
     streak = db.Column(db.Integer, default=0)
     last_completed_date = db.Column(db.Date)
+    github_username = db.Column(db.String(100), nullable=True)
+    github_access_token = db.Column(db.String(255), nullable=True)
+    github_repo = db.Column(db.String(200), nullable=True)
 
+class GitHub_Contribution(db.Model):
+    __tablename__ = "github_contributions"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    user_id = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id"),
+        nullable=False
+    )
+
+    commit_sha = db.Column(
+        db.String(100),
+        unique=True,
+        nullable=False
+    )
+
+    created_at = db.Column(
+        db.DateTime,
+        default=db.func.now()
+    )
+
+    xp_earned = db.Column(
+        db.Integer,
+        default=50
+    )
 
 class Quest(db.Model):
     __tablename__ = "quests"
@@ -355,5 +384,123 @@ def repetitive():
 @app.route("/About_us")
 def about_us():
      return render_template("about_us.html")
+
+
+@app.route("/github/login")
+def github_login():
+
+    github_url = (
+        "https://github.com/login/oauth/authorize"
+        f"?client_id={GITHUB_CLIENT_ID}"
+        "&scope=repo"
+    )
+
+    return redirect(github_url)
+
+@app.route("/github/callback")
+def github_callback():
+
+    code = request.args.get("code")
+
+    # Get access token from GitHub
+    response = requests.post(
+        "https://github.com/login/oauth/access_token",
+        data={
+            "client_id": GITHUB_CLIENT_ID,
+            "client_secret": GITHUB_CLIENT_SECRET,
+            "code": code
+        },
+        headers={
+            "Accept": "application/json"
+        }
+    )
+
+    data = response.json()
+
+    access_token = data["access_token"]
+
+    # Get GitHub user
+    github_response = requests.get(
+        "https://api.github.com/user",
+        headers={
+            "Authorization": f"Bearer {access_token}",
+            "Accept": "application/vnd.github+json"
+        }
+    )
+
+    github_user = github_response.json()
+
+    github_username = github_user["login"]
+
+    # Get the logged-in CodeKnight user
+    user = User.query.get(session["user_id"])
+
+    # Save GitHub information
+    user.github_username = github_username
+    user.github_access_token = access_token
+
+    db.session.commit()
+
+    return f"GitHub connected as {github_username}!"
+
+
+
+
+@app.route("/github/repos")
+def github_repos():
+
+    user = User.query.get(session["user_id"])
+
+    response = requests.get(
+        "https://api.github.com/user/repos",
+        headers={
+            "Authorization": f"Bearer {user.github_access_token}",
+            "Accept": "application/vnd.github+json"
+        }
+    )
+
+    repos = response.json()
+
+    return render_template("github_repos.html", repos=repos)
+
+@app.route("/github/select/<repo_name>")
+def select_repo(repo_name):
+
+    user = User.query.get(session["user_id"])
+
+    user.github_repo = repo_name
+
+    db.session.commit()
+
+    return f"CodeKnight is now tracking: {repo_name}"
+
+@app.route("/github/commits")
+def github_commits():
+
+    user = User.query.get(session["user_id"])
+
+    response = requests.get(
+        f"https://api.github.com/repos/{user.github_username}/{user.github_repo}/commits",
+        headers={
+            "Authorization": f"Bearer {user.github_access_token}",
+            "Accept": "application/vnd.github+json"
+        }
+    )
+
+    commits = response.json()
+
+    my_commits = []
+
+    for commit in commits:
+
+        author = commit.get("author")
+
+        if author and author.get("login") == user.github_username:
+            my_commits.append(commit)
+
+    return render_template(
+    "github_commits.html",
+    commits=my_commits
+)
 if __name__ == ("__main__"):
     app.run(debug=True)
