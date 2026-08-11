@@ -4,14 +4,19 @@ from werkzeug.security import generate_password_hash, check_password_hash
 import os
 from sqlalchemy.exc import IntegrityError
 from datetime import datetime
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = Flask(__name__)
 file = os.path.dirname(__file__)
-address = os.path.join(file, "dev3_db.sqlite")
+address = os.path.join(file, "dev4_db.sqlite")
 
 app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{address}"
 db = SQLAlchemy(app)
 
+GITHUB_CLIENT_ID = os.getenv("GITHUB_CLIENT_ID")
+GITHUB_CLIENT_SECRET = os.getenv("GITHUB_CLIENT_SECRET")
 
 app.secret_key = "egyerigyhw9efywegwerjwegwoyhwgwr3gwe5g2y6iyhergeru"
 
@@ -28,6 +33,8 @@ class User(db.Model):
     coin = db.Column(db.Integer, default=0)
     quests = db.relationship("User_Quest", back_populates="user")
     nickname=db.Column(db.String(50),unique=True)
+    streak = db.Column(db.Integer, default=0)
+    last_completed_date = db.Column(db.Date)
 
 
 class Quest(db.Model):
@@ -151,11 +158,22 @@ def user_dashboard():
 
     user = User.query.get(session["user_id"])
 
+    completed_count = User_Quest.query.filter_by(
+    user_id=user.id,
+    completed=True
+    ).count()
+    recent_quests = Quest.query.order_by(
+        Quest.created_at.desc()
+    ).limit(3).all()
 
     return render_template(
         "user_dashboard.html",
-        user=user
+        user=user,
+        completed_count=completed_count,
+        recent_quests=recent_quests
+        
     )
+
 @app.route("/admin_dashboard")
 def admin_dashboard():
     pass
@@ -248,7 +266,8 @@ def quests():
         "quests.html",
         quests=quests,
         user=user,
-        completed_ids=completed_ids
+        completed_ids=completed_ids,
+        completed_quests=completed_quests
     )
 
 @app.route("/completed")
@@ -291,11 +310,33 @@ def completed_quests(quest_id):
             quest_id=quest.id
         )
         db.session.add(user_quest)
+        
 
     user_quest.completed = True
     user_quest.completed_at = datetime.utcnow()
     user.xp += quest.xp_reward
     user.coin += quest.coin_reward
+    db.session.commit()
+    from datetime import date, timedelta
+
+    today = date.today()
+
+    if user.last_completed_date is None:
+        user.streak = 1
+
+    elif user.last_completed_date == today:
+        
+        pass
+
+    elif user.last_completed_date == today - timedelta(days=1):
+        
+        user.streak += 1
+
+    else:
+        
+        user.streak = 1
+
+    user.last_completed_date = today
     db.session.commit()
 
     return redirect(url_for("quests"))
@@ -316,5 +357,3 @@ def about_us():
      return render_template("about_us.html")
 if __name__ == ("__main__"):
     app.run(debug=True)
-
-
