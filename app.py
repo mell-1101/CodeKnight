@@ -6,11 +6,13 @@ from sqlalchemy.exc import IntegrityError
 from datetime import datetime
 from dotenv import load_dotenv
 import requests
+from datetime import datetime, date, timedelta
+from sqlalchemy import func
 load_dotenv()
 
 app = Flask(__name__)
 file = os.path.dirname(__file__)
-address = os.path.join(file, "dev7_db.sqlite")
+address = os.path.join(file, "dev9_db.sqlite")
 
 app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{address}"
 db = SQLAlchemy(app)
@@ -39,6 +41,7 @@ class User(db.Model):
     github_access_token = db.Column(db.String(255), nullable=True)
     github_repo = db.Column(db.String(200), nullable=True)
 
+
 class GitHub_Contribution(db.Model):
     __tablename__ = "github_contributions"
 
@@ -65,6 +68,10 @@ class GitHub_Contribution(db.Model):
         db.Integer,
         default=50
     )
+    commit_message = db.Column(db.String(500), nullable=True)
+
+    commit_url = db.Column(db.String(300), nullable=True)
+    commit_date = db.Column(db.Date, nullable=True)
 
 class Quest(db.Model):
     __tablename__ = "quests"
@@ -117,12 +124,16 @@ with app.app_context():
     db.create_all()
 
 # -----------------data base creation ----------------------------------------
+def update_level(user):
+
+    user.level = (user.xp // 100) + 1
 
 
 @app.route("/")
 def landing():
     username=session.get("username")
     return render_template("landing.html",username=username)
+
 
 
 @app.errorhandler(404)
@@ -187,21 +198,81 @@ def user_dashboard():
 
     user = User.query.get(session["user_id"])
 
+    
+    github_contributions = GitHub_Contribution.query.filter_by(
+        user_id=user.id
+    ).order_by(
+        GitHub_Contribution.created_at.desc()
+    ).limit(5).all()
+
+    
     completed_count = User_Quest.query.filter_by(
-    user_id=user.id,
-    completed=True
+        user_id=user.id,
+        completed=True
     ).count()
+
+    
     recent_quests = Quest.query.order_by(
         Quest.created_at.desc()
     ).limit(3).all()
+
+    
+    daily_commits = db.session.query(
+        GitHub_Contribution.commit_date,
+        func.count(GitHub_Contribution.id)
+    ).filter(
+        GitHub_Contribution.user_id == user.id
+    ).group_by(
+        GitHub_Contribution.commit_date
+    ).all()
+    today = date.today()
+
+
+    start_of_week = today - timedelta(days=today.weekday())
+
+
+    end_of_week = start_of_week + timedelta(days=6)
+
+    weekly_commits = GitHub_Contribution.query.filter(
+        GitHub_Contribution.user_id == user.id,
+        GitHub_Contribution.commit_date >= start_of_week,
+        GitHub_Contribution.commit_date <= end_of_week
+    ).count()
+
+    
+    contribution_counts = {}
+
+    for commit_date, count in daily_commits:
+        contribution_counts[commit_date] = count
+
+   
+    today = date.today()
+    start_date = today - timedelta(days=364)
+
+    contribution_grid = []
+
+    for i in range(365):
+
+        current_date = start_date + timedelta(days=i)
+
+        count = contribution_counts.get(current_date, 0)
+
+        contribution_grid.append({
+            "date": current_date,
+            "count": count
+        })
 
     return render_template(
         "user_dashboard.html",
         user=user,
         completed_count=completed_count,
-        recent_quests=recent_quests
-        
+        recent_quests=recent_quests,
+        github_contributions=github_contributions,
+        daily_commits=daily_commits,
+        contribution_grid=contribution_grid,
+        weekly_commits=weekly_commits
     )
+
 
 @app.route("/admin_dashboard")
 def admin_dashboard():
@@ -402,7 +473,7 @@ def github_callback():
 
     code = request.args.get("code")
 
-    # Get access token from GitHub
+    
     response = requests.post(
         "https://github.com/login/oauth/access_token",
         data={
@@ -419,7 +490,7 @@ def github_callback():
 
     access_token = data["access_token"]
 
-    # Get GitHub user
+    
     github_response = requests.get(
         "https://api.github.com/user",
         headers={
@@ -432,10 +503,10 @@ def github_callback():
 
     github_username = github_user["login"]
 
-    # Get the logged-in CodeKnight user
+   
     user = User.query.get(session["user_id"])
 
-    # Save GitHub information
+  
     user.github_username = github_username
     user.github_access_token = access_token
 
@@ -496,11 +567,130 @@ def github_commits():
         author = commit.get("author")
 
         if author and author.get("login") == user.github_username:
+
             my_commits.append(commit)
 
+            sha = commit["sha"]
+
+            existing_commit = GitHub_Contribution.query.filter_by(
+                commit_sha=sha
+            ).first()
+
+            if existing_commit:
+                continue
+
+            commit_date = datetime.fromisoformat(
+                commit["commit"]["author"]["date"].replace("Z", "+00:00")
+            ).date()
+
+            contribution = GitHub_Contribution(
+                user_id=user.id,
+                commit_sha=sha,
+                commit_message=commit["commit"]["message"],
+                commit_url=commit["html_url"],
+                commit_date=commit_date,
+                xp_earned=50
+            )
+
+            db.session.add(contribution)
+
+            user.xp += 50
+            update_level(user)
+
+    db.session.commit()
+
     return render_template(
-    "github_commits.html",
-    commits=my_commits
-)
+        "github_commits.html",
+        commits=my_commits
+    )
+@app.route("/github/sync")
+def github_sync():
+
+    page = 1
+    all_commits = []
+
+    user = User.query.get(session["user_id"])
+
+    while True:
+
+        response = requests.get(
+            f"https://api.github.com/repos/{user.github_username}/{user.github_repo}/commits",
+            headers={
+                "Authorization": f"Bearer {user.github_access_token}",
+                "Accept": "application/vnd.github+json"
+            },
+            params={
+                "per_page": 100,
+                "page": page
+            }
+        )
+
+        print("PAGE:", page)
+        print("STATUS:", response.status_code)
+
+        if response.status_code != 200:
+            print("GITHUB ERROR:", response.json())
+            break
+
+        commits = response.json()
+
+        if not isinstance(commits, list):
+            print("Unexpected GitHub response:", commits)
+            break
+
+        if not commits:
+            break
+
+        all_commits.extend(commits)
+
+        if len(commits) < 100:
+            break
+
+        page += 1
+
+    # Process commits AFTER downloading all pages
+
+    for commit in all_commits:
+
+        author = commit.get("author")
+
+        if not author:
+            continue
+
+        if author.get("login") != user.github_username:
+            continue
+
+        sha = commit["sha"]
+
+        existing_commit = GitHub_Contribution.query.filter_by(
+            commit_sha=sha
+        ).first()
+
+        if existing_commit:
+            continue
+
+        commit_date = datetime.fromisoformat(
+            commit["commit"]["author"]["date"].replace("Z", "+00:00")
+        ).date()
+
+        contribution = GitHub_Contribution(
+            user_id=user.id,
+            commit_sha=sha,
+            xp_earned=50,
+            commit_message=commit["commit"]["message"],
+            commit_url=commit["html_url"],
+            commit_date=commit_date
+        )
+
+        db.session.add(contribution)
+
+        user.xp += 50
+
+    update_level(user)
+
+    db.session.commit()
+
+    return redirect(url_for("user_dashboard"))
+
 if __name__ == ("__main__"):
     app.run(debug=True)

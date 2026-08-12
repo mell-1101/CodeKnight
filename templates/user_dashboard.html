@@ -1,0 +1,1742 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard · CodeKnight</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+>
+
+<style>
+
+:root{
+    --stone:#1C1917;
+    --card:#2A2521;
+    --card-hi:#332D28;
+    --line:rgba(201,151,75,.15);
+
+    --bronze:#C9974B;
+    --torch:#D9752D;
+
+    --success:#5A7A5A;
+    --danger:#8B2E2E;
+    --amber:#B08A3E;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:var(--stone);
+
+    background-image:
+        radial-gradient(
+            ellipse 900px 500px at 100% -10%,
+            rgba(217,117,45,.06),
+            transparent
+        ),
+        radial-gradient(
+            ellipse 700px 500px at 0% 30%,
+            rgba(201,151,75,.05),
+            transparent
+        );
+
+    color:#f4efe7;
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+::selection{
+    background:var(--torch);
+    color:white;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+    width:100%;
+
+    position:fixed;
+    top:0;
+    left:0;
+
+    backdrop-filter:blur(12px);
+
+    background:rgba(28,25,23,.92);
+
+    border-bottom:1px solid var(--line);
+
+    z-index:100;
+}
+
+nav{
+    max-width:1400px;
+    margin:auto;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:16px 24px;
+}
+
+.logo{
+    font-family:"Cinzel",serif;
+    font-size:1.5rem;
+
+    color:var(--bronze);
+
+    display:flex;
+    align-items:center;
+
+    gap:8px;
+}
+
+.logo span{
+    font-family:'JetBrains Mono',monospace;
+
+    font-size:.65rem;
+
+    color:#9b9288;
+
+    border:1px solid var(--line);
+
+    padding:2px 6px;
+
+    border-radius:5px;
+}
+
+nav ul{
+    display:flex;
+
+    gap:28px;
+
+    list-style:none;
+
+    align-items:center;
+}
+
+nav li{
+    color:#9b9288;
+
+    font-size:.9rem;
+
+    transition:.2s;
+
+    cursor:pointer;
+}
+
+nav li.active{
+    color:var(--bronze);
+}
+
+nav li:hover{
+    color:var(--bronze);
+}
+
+.user-chip{
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    border:1px solid var(--line);
+
+    padding:6px 14px 6px 6px;
+
+    border-radius:30px;
+}
+
+.avatar{
+    width:30px;
+    height:30px;
+
+    border-radius:50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--torch),
+            var(--bronze)
+        );
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-family:"Cinzel",serif;
+
+    font-weight:700;
+
+    font-size:.85rem;
+
+    color:var(--stone);
+}
+
+.user-chip b{
+    font-size:.85rem;
+
+    display:block;
+}
+
+.user-chip span{
+    font-size:.72rem;
+
+    color:#9b9288;
+
+    font-family:'JetBrains Mono',monospace;
+}
+
+
+/* =========================
+   LAYOUT
+========================= */
+
+.layout{
+    max-width:1400px;
+
+    margin:auto;
+
+    padding:100px 24px 60px;
+
+    display:grid;
+
+    grid-template-columns:220px 1fr;
+
+    gap:36px;
+}
+
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar{
+    display:flex;
+
+    flex-direction:column;
+
+    gap:4px;
+}
+
+.side-link{
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:11px 14px;
+
+    border-radius:10px;
+
+    color:#c6beb5;
+
+    font-size:.92rem;
+
+    transition:.2s;
+}
+
+.side-link:hover{
+    background:var(--card);
+}
+
+.side-link.active{
+    background:var(--card);
+
+    color:var(--bronze);
+
+    border:1px solid var(--line);
+}
+
+.side-divider{
+    height:1px;
+
+    background:var(--line);
+
+    margin:14px 0;
+}
+
+.side-label{
+    font-family:'JetBrains Mono',monospace;
+
+    font-size:.7rem;
+
+    color:#6f665d;
+
+    padding:0 14px;
+
+    margin-bottom:6px;
+
+    letter-spacing:.05em;
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+.main{
+    display:flex;
+
+    flex-direction:column;
+
+    gap:28px;
+}
+
+.welcome{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-end;
+
+    flex-wrap:wrap;
+
+    gap:20px;
+}
+
+.welcome h1{
+    font-family:"Cinzel",serif;
+
+    color:var(--bronze);
+
+    font-size:1.9rem;
+
+    margin-bottom:6px;
+}
+
+.welcome p{
+    color:#9b9288;
+
+    font-size:.92rem;
+}
+
+.rank-pill{
+    font-family:'JetBrains Mono',monospace;
+
+    font-size:.78rem;
+
+    color:var(--torch);
+
+    border:1px solid rgba(217,117,45,.35);
+
+    background:rgba(217,117,45,.08);
+
+    padding:6px 14px;
+
+    border-radius:20px;
+}
+
+
+/* =========================
+   XP
+========================= */
+
+.xp-card{
+    background:var(--card);
+
+    border:1px solid var(--line);
+
+    border-radius:16px;
+
+    padding:26px 28px;
+}
+
+.xp-top{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:14px;
+
+    flex-wrap:wrap;
+
+    gap:8px;
+}
+
+.xp-top .level{
+    font-family:"Cinzel",serif;
+
+    color:var(--bronze);
+
+    font-size:1.15rem;
+}
+
+.xp-top .value{
+    font-family:'JetBrains Mono',monospace;
+
+    color:#9b9288;
+
+    font-size:.85rem;
+}
+
+.xp-track{
+    height:12px;
+
+    background:var(--stone);
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    border:1px solid var(--line);
+}
+
+.xp-fill{
+    height:100%;
+
+    width:64%;
+
+    border-radius:20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--torch),
+            var(--bronze)
+        );
+}
+
+.xp-caption{
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-top:10px;
+
+    font-size:.78rem;
+
+    color:#6f665d;
+
+    font-family:'JetBrains Mono',monospace;
+}
+
+
+/* =========================
+   STATS
+========================= */
+
+.stat-row{
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:20px;
+}
+
+.stat-card{
+    background:var(--card);
+
+    border:1px solid var(--line);
+
+    border-radius:14px;
+
+    padding:22px;
+
+    transition:.2s;
+}
+
+.stat-card:hover{
+    border-color:var(--bronze);
+
+    transform:translateY(-3px);
+}
+
+.stat-card .icon{
+    font-size:1.3rem;
+
+    margin-bottom:12px;
+
+    display:block;
+}
+
+.stat-card b{
+    display:block;
+
+    font-family:"Cinzel",serif;
+
+    font-size:1.6rem;
+
+    color:var(--bronze);
+}
+
+.stat-card span{
+    font-size:.8rem;
+
+    color:#9b9288;
+}
+
+.stat-card .delta{
+    font-family:'JetBrains Mono',monospace;
+
+    font-size:.72rem;
+
+    margin-top:8px;
+
+    display:inline-block;
+}
+
+.up{
+    color:#8fae8f;
+}
+
+.down{
+    color:#d18a8a;
+}
+
+
+/* =========================
+   TWO COLUMN
+========================= */
+
+.two-col{
+    display:grid;
+
+    grid-template-columns:1.1fr .9fr;
+
+    gap:24px;
+
+    align-items:start;
+}
+
+.panel{
+    background:var(--card);
+
+    border:1px solid var(--line);
+
+    border-radius:16px;
+
+    padding:26px;
+}
+
+.panel-head{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:18px;
+}
+
+.panel-head h2{
+    font-family:"Cinzel",serif;
+
+    color:var(--bronze);
+
+    font-size:1.15rem;
+}
+
+.panel-head a{
+    font-size:.78rem;
+
+    color:#9b9288;
+
+    font-family:'JetBrains Mono',monospace;
+}
+
+.panel-head a:hover{
+    color:var(--bronze);
+}
+
+
+/* =========================
+   QUESTS
+========================= */
+
+.today-quests{
+    margin-top:30px;
+
+    padding:28px;
+
+    background:#1c1917;
+
+    border:1px solid #3a332e;
+
+    border-radius:16px;
+
+    box-shadow:
+        0 10px 30px
+        rgba(0,0,0,.25);
+}
+
+.section-header{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-end;
+
+    margin-bottom:22px;
+}
+
+.section-label{
+    display:block;
+
+    margin-bottom:6px;
+
+    color:#c9974b;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+}
+
+.section-header h2{
+    margin:0;
+
+    color:#f5f0e8;
+
+    font-size:28px;
+
+    font-weight:700;
+}
+
+.quest-count{
+    padding:6px 12px;
+
+    border:1px solid #4a4038;
+
+    border-radius:20px;
+
+    color:#a8a09a;
+
+    font-size:12px;
+}
+
+.quest-list{
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+}
+
+.quest-card{
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    padding:18px;
+
+    background:#2a2521;
+
+    border:1px solid #3d352f;
+
+    border-radius:12px;
+
+    transition:.2s ease;
+}
+
+.quest-card:hover{
+    transform:translateX(4px);
+
+    border-color:#c9974b;
+
+    box-shadow:
+        0 5px 20px
+        rgba(201,151,75,.08);
+}
+
+.quest-icon{
+    width:48px;
+    height:48px;
+
+    flex-shrink:0;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border:1px solid #6b5130;
+
+    border-radius:10px;
+
+    background:#33291f;
+
+    color:#c9974b;
+
+    font-size:22px;
+}
+
+.quest-info{
+    flex:1;
+}
+
+.quest-info h3{
+    margin:0 0 6px;
+
+    color:#f2ede6;
+
+    font-size:17px;
+}
+
+.quest-info p{
+    margin:0 0 12px;
+
+    color:#9d958e;
+
+    font-size:13px;
+
+    line-height:1.5;
+}
+
+.quest-meta{
+    display:flex;
+
+    gap:14px;
+
+    font-size:12px;
+
+    font-weight:600;
+}
+
+.quest-meta span:first-child{
+    color:#d9a957;
+}
+
+.quest-meta span:last-child{
+    color:#b8a98d;
+}
+
+.quest-arrow{
+    color:#6f665f;
+
+    font-size:22px;
+
+    transition:.2s ease;
+}
+
+.quest-card:hover .quest-arrow{
+    color:#c9974b;
+
+    transform:translateX(3px);
+}
+
+.empty-quests{
+    padding:45px 20px;
+
+    text-align:center;
+
+    border:1px dashed #443b35;
+
+    border-radius:12px;
+}
+
+.empty-icon{
+    margin-bottom:12px;
+
+    color:#6d625a;
+
+    font-size:32px;
+}
+
+.empty-quests h3{
+    margin:0 0 6px;
+
+    color:#d8d0c8;
+}
+
+.empty-quests p{
+    margin:0;
+
+    color:#77706a;
+
+    font-size:13px;
+}
+
+
+
+.github-activity{
+    margin-top:30px;
+
+    padding:25px;
+
+    background:#1c1917;
+
+    border:1px solid #3a332e;
+
+    border-radius:16px;
+}
+
+.github-header{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+}
+
+.github-header h2{
+    margin:5px 0 0;
+
+    color:#f5f0e8;
+}
+
+.repo-name{
+    padding:7px 12px;
+
+    background:#2a2521;
+
+    border:1px solid #4a4038;
+
+    border-radius:20px;
+
+    color:#a8a09a;
+
+    font-size:12px;
+}
+
+.contribution-list{
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+}
+
+.contribution-card{
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:15px;
+
+    background:#2a2521;
+
+    border:1px solid #3d352f;
+
+    border-radius:10px;
+}
+
+.commit-icon{
+    width:38px;
+    height:38px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    background:#33291f;
+
+    border:1px solid #6b5130;
+
+    border-radius:8px;
+
+    color:#c9974b;
+}
+
+.commit-info{
+    flex:1;
+}
+
+.commit-info h3{
+    margin:0 0 5px;
+
+    color:#eee7df;
+
+    font-size:14px;
+}
+
+.commit-info p{
+    margin:0;
+
+    color:#77706a;
+
+    font-size:12px;
+}
+
+.commit-info a{
+    display:inline-block;
+
+    margin-top:5px;
+
+    color:#a87838;
+
+    font-size:12px;
+}
+
+.commit-info a:hover{
+    color:#c9974b;
+}
+
+.commit-xp{
+    color:#d9a957;
+
+    font-weight:700;
+
+    font-size:13px;
+}
+
+.no-contributions{
+    padding:30px;
+
+    text-align:center;
+
+    border:1px dashed #443b35;
+
+    border-radius:10px;
+
+    color:#77706a;
+}
+
+
+
+
+.contribution-section{
+    margin-top:30px;
+
+    padding:25px;
+
+    background:#1c1917;
+
+    border:1px solid #3a332e;
+
+    border-radius:16px;
+}
+
+.contribution-header{
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+}
+
+.contribution-header h2{
+    margin:5px 0 0;
+
+    color:#f5f0e8;
+}
+
+.contribution-total{
+    color:#a8a09a;
+
+    font-size:13px;
+}
+
+
+
+
+.contribution-grid{
+    display:grid;
+
+    grid-template-rows:repeat(7, 11px);
+
+    grid-auto-flow:column;
+
+    grid-auto-columns:11px;
+
+    gap:4px;
+
+    overflow-x:auto;
+
+    padding:4px 0 8px;
+
+    scrollbar-width:thin;
+
+    scrollbar-color:#4a4038 transparent;
+}
+
+.contribution-grid::-webkit-scrollbar{
+    height:6px;
+}
+
+.contribution-grid::-webkit-scrollbar-track{
+    background:transparent;
+}
+
+.contribution-grid::-webkit-scrollbar-thumb{
+    background:#4a4038;
+
+    border-radius:10px;
+}
+
+.contribution-square{
+    width:11px;
+
+    height:11px;
+
+    border-radius:2px;
+
+    transition:
+        transform .15s ease,
+        filter .15s ease;
+}
+
+.contribution-square:hover{
+    transform:scale(1.35);
+
+    filter:brightness(1.2);
+
+    z-index:5;
+}
+
+
+
+
+.level-0{
+    background:#2a2521;
+}
+
+.level-1{
+    background:#59452c;
+}
+
+.level-2{
+    background:#806033;
+}
+
+.level-3{
+    background:#a87838;
+}
+
+.level-4{
+    background:#c9974b;
+}
+
+
+/* =========================
+   CONTRIBUTION LEGEND
+========================= */
+
+.contribution-legend{
+    display:flex;
+
+    align-items:center;
+
+    justify-content:flex-end;
+
+    gap:5px;
+
+    margin-top:12px;
+
+    color:#77706a;
+
+    font-size:11px;
+}
+
+.legend-square{
+    width:11px;
+
+    height:11px;
+
+    border-radius:2px;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+
+    .layout{
+        grid-template-columns:1fr;
+    }
+
+    .sidebar{
+        flex-direction:row;
+
+        overflow-x:auto;
+
+        gap:8px;
+    }
+
+    nav ul{
+        display:none;
+    }
+
+    .stat-row{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .two-col{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .stat-row{
+        grid-template-columns:1fr;
+    }
+
+    .contribution-section{
+        padding:18px;
+    }
+
+    .contribution-header{
+        align-items:flex-start;
+
+        gap:10px;
+
+        flex-direction:column;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<nav>
+
+<div class="logo">
+    ⚔ CodeKnight
+    <span>v0.4</span>
+</div>
+
+<ul>
+
+<a href="{{url_for('landing')}}">
+    <li>Home</li>
+</a>
+
+<a href="{{url_for('quests')}}">
+    <li>Quests</li>
+</a>
+
+<a
+    href="{{url_for('log_out')}}"
+    style="color:red;"
+>
+    logout
+</a>
+
+</ul>
+
+
+<div class="user-chip">
+
+<div class="avatar">
+    {{user.username[0]}}
+</div>
+
+<div>
+
+<b>
+    {{user.username}}
+</b>
+
+<span>
+    {{user.nickname}}
+</span>
+
+</div>
+
+</div>
+
+</nav>
+
+</header>
+
+
+<div class="layout">
+
+
+<aside class="sidebar">
+
+<span class="side-label">
+    menu
+</span>
+
+<a class="side-link active">
+    🏠 Overview
+</a>
+
+<a
+    href="{{url_for('add_quest')}}"
+    class="side-link"
+>
+    Add Quest
+</a>
+
+<a
+    href="{{url_for('quests')}}"
+    class="side-link"
+>
+    🔥 Quests
+</a>
+
+<a
+    href="{{url_for('github_sync')}}"
+    class="side-link"
+>
+    📈 resync
+</a>
+
+<a
+    href="{{url_for('github_login')}}"
+    class="side-link"
+>
+    Connect GitHub
+</a>
+
+
+<div class="side-divider"></div>
+
+
+<span class="side-label">
+    account
+</span>
+
+<a
+    href="{{url_for('github_repos')}}"
+    class="side-link"
+>
+    🔗 Connected repos
+</a>
+
+</aside>
+
+
+<main class="main">
+
+
+
+
+<div class="welcome">
+
+<div>
+
+<h1>
+    Welcome back, {{user.username}}
+</h1>
+
+</div>
+
+<div class="rank-pill"></div>
+
+</div>
+
+
+
+<div class="xp-card">
+
+<div class="xp-top">
+
+<span class="level">
+    level {{user.level}}
+</span>
+
+<span class="value">
+    {{user.xp/10}}
+</span>
+
+</div>
+
+
+<div class="xp-track">
+
+<div class="xp-fill"></div>
+
+</div>
+
+
+<div class="xp-caption">
+
+<span></span>
+
+</div>
+
+</div>
+
+
+
+
+<div class="stat-row">
+
+
+<div class="stat-card">
+
+<span class="icon">
+    🔥
+</span>
+
+<b>
+    your streak is {{user.streak}} day
+</b>
+
+<span>
+    keep it going
+</span>
+
+</div>
+
+
+<div class="stat-card">
+
+<span class="icon">
+    ⚔
+</span>
+
+<b>
+ {{ weekly_commits }}
+</b>
+
+<span>
+    Commits this week
+</span>
+
+<span class="delta up">
+
+</span>
+
+</div>
+
+
+<div class="stat-card">
+
+<span class="icon">
+    ✅
+</span>
+
+<b>
+    {{completed_count}}
+</b>
+
+<span class="delta">
+    quests done
+</span>
+
+</div>
+
+
+<div class="stat-card">
+<b>you have earned a total of  </b>
+{{user.xp}} as XP
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+<div class="two-col">
+
+
+<div class="panel">
+
+<div class="panel-head">
+</div>
+
+
+
+<section class="today-quests">
+
+
+<div class="section-header">
+
+<div>
+
+<span class="section-label">
+    ADVENTURER'S BOARD
+</span>
+
+<h2>
+    Today's Quests
+</h2>
+
+</div>
+
+
+<span class="quest-count">
+    {{recent_quests|length}} quests
+</span>
+
+</div>
+
+
+{% if recent_quests %}
+
+
+<div class="quest-list">
+
+
+{% for quest in recent_quests %}
+
+
+<div class="quest-card">
+
+
+<div class="quest-icon">
+    ⚔
+</div>
+
+
+<div class="quest-info">
+
+<h3>
+    {{quest.title}}
+</h3>
+
+<p>
+    {{quest.description}}
+</p>
+
+
+<div class="quest-meta">
+
+<span>
+    ⚡ {{quest.xp_reward}} XP
+</span>
+
+<span>
+    🪙 {{quest.coin_reward}} Coins
+</span>
+
+</div>
+
+</div>
+
+
+<div class="quest-arrow">
+
+<a href="#quest_detail">
+    ---→
+</a>
+
+</div>
+
+
+</div>
+
+
+{% endfor %}
+
+</div>
+
+
+{% else %}
+
+
+<div class="empty-quests">
+
+<div class="empty-icon">
+    ⚔
+</div>
+
+<h3>
+    No quests available
+</h3>
+
+<p>
+    Your quest board is empty for now.
+</p>
+
+</div>
+
+
+{% endif %}
+
+
+</section>
+
+</div>
+
+
+
+
+<div class="panel">
+
+<div class="panel-head">
+</div>
+
+
+
+
+<section class="github-activity">
+
+
+<h2>
+    DEBUG
+</h2>
+
+<p>
+    Number of contributions:
+    {{github_contributions|length}}
+</p>
+
+
+<div class="github-header">
+
+
+<div>
+
+<span class="section-label">
+    GITHUB
+</span>
+
+<h2>
+    Recent Contributions
+</h2>
+
+</div>
+
+
+{% if user.github_repo %}
+
+<span class="repo-name">
+    {{user.github_repo}}
+</span>
+
+{% endif %}
+
+
+</div>
+
+
+{% if github_contributions %}
+
+
+<div class="contribution-list">
+
+
+{% for contribution in github_contributions %}
+
+
+<div class="contribution-card">
+
+
+<div class="commit-icon">
+    ✓
+</div>
+
+
+<div class="commit-info">
+
+
+<h3>
+    {{contribution.commit_message}}
+</h3>
+
+
+<p>
+    {{contribution.created_at}}
+</p>
+
+
+<a
+    href="{{contribution.commit_url}}"
+    target="_blank"
+    rel="noopener noreferrer"
+>
+    View on GitHub →
+</a>
+
+
+</div>
+
+
+<div class="commit-xp">
+    +{{contribution.xp_earned}} XP
+</div>
+
+
+</div>
+
+
+{% endfor %}
+
+</div>
+
+
+{% else %}
+
+
+<div class="no-contributions">
+
+<p>
+    No GitHub contributions yet.
+</p>
+
+
+{% if user.github_repo %}
+
+<p>
+    Make a commit and sync GitHub.
+</p>
+
+{% else %}
+
+<p>
+    Connect a GitHub repository to start earning XP.
+</p>
+
+{% endif %}
+
+
+</div>
+
+
+{% endif %}
+
+
+</section>
+
+
+</div>
+
+</div>
+
+
+<!-- =========================
+     CONTRIBUTION GRAPH
+========================= -->
+
+<section class="contribution-section">
+
+
+<div class="contribution-header">
+
+
+<div>
+
+<span class="section-label">
+    GITHUB
+</span>
+
+<h2>
+    Contribution Activity
+</h2>
+
+</div>
+
+
+<span class="contribution-total">
+
+{{ contribution_grid | sum(attribute="count") }}
+
+contributions
+
+</span>
+
+
+</div>
+
+
+<div class="contribution-grid">
+
+
+{% for day in contribution_grid %}
+
+
+{% if day.count == 0 %}
+
+    {% set level = 0 %}
+
+{% elif day.count == 1 %}
+
+    {% set level = 1 %}
+
+{% elif day.count <= 3 %}
+
+    {% set level = 2 %}
+
+{% elif day.count <= 6 %}
+
+    {% set level = 3 %}
+
+{% else %}
+
+    {% set level = 4 %}
+
+{% endif %}
+
+
+<div
+    class="contribution-square level-{{level}}"
+    title="{{day.date}} — {{day.count}} commits"
+></div>
+
+
+{% endfor %}
+
+
+</div>
+
+
+<div class="contribution-legend">
+
+<span>
+    Less
+</span>
+
+<div class="legend-square level-0"></div>
+
+<div class="legend-square level-1"></div>
+
+<div class="legend-square level-2"></div>
+
+<div class="legend-square level-3"></div>
+
+<div class="legend-square level-4"></div>
+
+<span>
+    More
+</span>
+
+</div>
+
+
+</section>
+
+
+</main>
+
+</div>
+
+
+</body>
+
+</html>
+```
