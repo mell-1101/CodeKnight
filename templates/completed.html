@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> completed Quests · CodeKnight</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --stone:#1C1917;
+    --card:#2A2521;
+    --card-hi:#332D28;
+    --line:rgba(201,151,75,.15);
+    --bronze:#C9974B;
+    --torch:#D9752D;
+    --success:#5A7A5A;
+    --danger:#8B2E2E;
+    --amber:#B08A3E;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:var(--stone);
+    background-image:
+        radial-gradient(ellipse 900px 500px at 100% -10%, rgba(217,117,45,.06), transparent),
+        radial-gradient(ellipse 700px 500px at 0% 30%, rgba(201,151,75,.05), transparent);
+    color:#f4efe7;
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+::selection{
+    background:var(--torch);
+    color:white;
+}
+
+/* ---------- header ---------- */
+
+header{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    backdrop-filter:blur(12px);
+    background:rgba(28,25,23,.92);
+    border-bottom:1px solid var(--line);
+    z-index:100;
+}
+
+nav{
+    max-width:1400px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 24px;
+}
+
+.logo{
+    font-family:"Cinzel",serif;
+    font-size:1.5rem;
+    color:var(--bronze);
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.logo span{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.65rem;
+    color:#9b9288;
+    border:1px solid var(--line);
+    padding:2px 6px;
+    border-radius:5px;
+}
+
+nav ul{
+    display:flex;
+    gap:28px;
+    list-style:none;
+    align-items:center;
+}
+
+nav li{
+    color:#9b9288;
+    font-size:.9rem;
+    transition:.2s;
+    cursor:pointer;
+}
+
+nav li.active{
+    color:var(--bronze);
+}
+
+nav li:hover{
+    color:var(--bronze);
+}
+
+/* profile badge */
+
+.profile_badge{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    background:var(--card);
+    border:1px solid var(--line);
+    padding:6px 16px 6px 6px;
+    border-radius:30px;
+    text-decoration:none;
+    color:inherit;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.profile_badge:hover{
+    border-color:var(--bronze);
+    background:var(--card-hi);
+}
+
+.profile_badge .avatar{
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--torch),var(--bronze));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:"Cinzel",serif;
+    font-weight:700;
+    font-size:.95rem;
+    color:var(--stone);
+    flex-shrink:0;
+}
+
+.profile_badge .info{
+    display:flex;
+    flex-direction:column;
+    line-height:1.2;
+}
+
+.profile_badge .info b{
+    font-size:.88rem;
+    color:#f4efe7;
+    transition:.2s;
+}
+
+.profile_badge:hover .info b{
+    color:var(--bronze);
+}
+
+.profile_badge .info span{
+    font-size:.7rem;
+    color:#9b9288;
+    font-family:'JetBrains Mono',monospace;
+}
+
+/* ---------- layout ---------- */
+
+.layout{
+    max-width:1400px;
+    margin:auto;
+    padding:100px 24px 60px;
+    display:grid;
+    grid-template-columns:220px 1fr;
+    gap:36px;
+}
+
+/* ---------- sidebar ---------- */
+
+.sidebar{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+}
+
+.side-link{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:11px 14px;
+    border-radius:10px;
+    color:#c6beb5;
+    font-size:.92rem;
+    transition:.2s;
+}
+
+.side-link:hover{
+    background:var(--card);
+}
+
+.side-link.active{
+    background:var(--card);
+    color:var(--bronze);
+    border:1px solid var(--line);
+}
+
+.side-divider{
+    height:1px;
+    background:var(--line);
+    margin:14px 0;
+}
+
+.side-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.7rem;
+    color:#6f665d;
+    padding:0 14px;
+    margin-bottom:6px;
+    letter-spacing:.05em;
+}
+
+/* ---------- main ---------- */
+
+.main{
+    display:flex;
+    flex-direction:column;
+    gap:28px;
+}
+
+.page-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.page-top h1{
+    font-family:"Cinzel",serif;
+    color:var(--bronze);
+    font-size:1.9rem;
+    margin-bottom:6px;
+}
+
+.page-top p{
+    color:#9b9288;
+    font-size:.92rem;
+}
+
+.progress-pill{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.78rem;
+    color:var(--torch);
+    border:1px solid rgba(217,117,45,.35);
+    background:rgba(217,117,45,.08);
+    padding:6px 14px;
+    border-radius:20px;
+}
+
+/* daily overview bar */
+
+.overview{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:22px 28px;
+    display:flex;
+    align-items:center;
+    gap:24px;
+    flex-wrap:wrap;
+}
+
+.ring{
+    width:56px;
+    height:56px;
+    border-radius:50%;
+    background:conic-gradient(var(--torch) 0deg 216deg, var(--card-hi) 216deg 360deg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+}
+
+.ring::before{
+    content:"3/5";
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:var(--card);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:.72rem;
+    color:var(--bronze);
+}
+
+.overview-text b{
+    display:block;
+    font-size:.95rem;
+    margin-bottom:2px;
+}
+
+.overview-text span{
+    font-size:.82rem;
+    color:#9b9288;
+}
+
+.overview-text .accent{
+    color:var(--torch);
+    font-family:'JetBrains Mono',monospace;
+}
+
+/* filter tabs */
+
+.tabs{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    border-bottom:1px solid var(--line);
+    padding-bottom:2px;
+}
+
+.tab{
+    font-size:.88rem;
+    color:#9b9288;
+    padding:10px 18px;
+    border-radius:10px 10px 0 0;
+    cursor:pointer;
+    transition:.2s;
+    border-bottom:2px solid transparent;
+}
+
+.tab:hover{
+    color:#e5ded5;
+}
+
+.tab.active{
+    color:var(--bronze);
+    border-bottom:2px solid var(--torch);
+}
+
+/* quest grid */
+
+.quest-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:22px;
+}
+
+.quest-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:26px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    transition:.2s;
+}
+
+.quest-card:hover{
+    border-color:var(--bronze);
+    transform:translateY(-4px);
+}
+
+.quest-card.done{
+    opacity:.6;
+}
+
+.quest-card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:12px;
+}
+
+.quest-icon{
+    width:40px;
+    height:40px;
+    border-radius:10px;
+    background:var(--card-hi);
+    border:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.1rem;
+    flex-shrink:0;
+}
+
+.diff{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.68rem;
+    padding:4px 10px;
+    border-radius:20px;
+    white-space:nowrap;
+}
+
+.diff.easy{background:rgba(90,122,90,.2);color:#8fae8f;}
+.diff.medium{background:rgba(201,151,75,.18);color:var(--bronze);}
+.diff.hard{background:rgba(139,46,46,.22);color:#d18a8a;}
+
+.quest-card h3{
+    font-size:1.02rem;
+    color:#f4efe7;
+}
+
+.quest-card p{
+    font-size:.85rem;
+    color:#9b9288;
+    line-height:1.6;
+    flex-grow:1;
+}
+
+.quest-progress{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.qtrack{
+    height:8px;
+    background:var(--stone);
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid var(--line);
+}
+
+.qfill{
+    height:100%;
+    border-radius:20px;
+    background:linear-gradient(90deg,var(--torch),var(--bronze));
+}
+
+.qmeta{
+    display:flex;
+    justify-content:space-between;
+    font-size:.72rem;
+    color:#6f665d;
+    font-family:'JetBrains Mono',monospace;
+}
+
+.quest-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:4px;
+}
+
+.qxp{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.8rem;
+    color:var(--torch);
+}
+
+.q-btn{
+    font-family:'Inter',sans-serif;
+    font-size:.82rem;
+    font-weight:600;
+    padding:8px 18px;
+    border-radius:8px;
+    border:none;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.q-btn.claim{
+    background:var(--torch);
+    color:white;
+}
+
+.q-btn.claim:hover{
+    background:#e8843b;
+}
+
+.q-btn.done-btn{
+    background:transparent;
+    border:1px solid rgba(90,122,90,.4);
+    color:#8fae8f;
+    cursor:default;
+}
+
+.q-btn.locked{
+    background:transparent;
+    border:1px solid var(--line);
+    color:#6f665d;
+    cursor:not-allowed;
+}
+
+@media(max-width:900px){
+
+.layout{
+    grid-template-columns:1fr;
+}
+
+.sidebar{
+    flex-direction:row;
+    overflow-x:auto;
+    gap:8px;
+}
+
+nav ul{
+    display:none;
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+<nav>
+
+<div class="logo">⚔ CodeKnight <span>v0.4</span></div>
+
+<ul>
+<a href="{{url_for('landing')}}"><li>Home</li></a>
+<a href="{{url_for('user_dashboard')}}"><li>Dashboard</li></a>
+<a href="{{url_for('quests')}}"><li class="active">Quests</li></a>
+<a href="{{url_for('about_us')}}"><li >About us</li></a>
+<a href="{{url_for('contact_us')}}"><li >Contact us</li></a>
+</ul>
+
+<a href="{{url_for('user_dashboard')}}" class="profile_badge">
+<div class="avatar">{{user.username[0]}}</div>
+<div class="info">
+<b>{{ user.username }}</b>
+<span>level {{user.level}}</span>
+</div>
+</a>
+
+</nav>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+<a href="{{url_for('user_dashboard')}}" class="side-link ">🏠 Overview</a>
+<a href="{{url_for('add_quest')}}" class="side-link ">Add Quests </a>
+<a href="{{url_for('quests')}}" class="side-link active">🔥 Quests</a>
+
+<a href="url_for('github_sync')" class="side-link">📈 resync</a>
+<a href="url_for('github_login')" class="side-link">Connect github</a>
+
+
+<div class="side-divider"></div>
+
+
+<a href="{{url_for('github_repos')}}" class="side-link">🔗 Connected repos</a>
+
+</aside>
+
+<main class="main">
+
+<div class="page-top">
+<div>
+<h1>Quests</h1>
+<p>welcome you brave knight</p>
+</div>
+
+</div>
+
+
+
+<div class="tabs">
+<a href="{{url_for('quests')}}"><div class="tab ">All the quests</div></a>
+
+<a href="{{url_for('completed')}}"><div class="tab active">Completed</div></a>
+</div>
+
+<div class="quest-grid">
+
+{% for uq in completed_quests %}
+
+<div class="quest-card">
+    <div class="quest-icon">{{ uq.quest.icon }}</div>
+
+    <h3>{{ uq.quest.title }}</h3>
+
+    <p>{{ uq.quest.description }}</p>
+
+    <span>{{ uq.quest.difficulty }}</span>
+
+    <p>⭐ {{ uq.quest.xp_reward }} XP</p>
+
+    <p>🪙 {{ uq.quest.coin_reward }} Coins</p>
+</div>
+
+{% else %}
+<p>No completed quests yet.</p>
+{% endfor %}
+
+</div>
+
+</main>
+
+</div>
+
+</body>
+</html>
