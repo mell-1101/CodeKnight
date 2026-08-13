@@ -39,7 +39,16 @@ body{
     min-height:100vh;
     color:white;
 }
-
+.error-message {
+    background: rgba(139, 46, 46, 0.2);
+    border: 1px solid var(--danger);
+    color: #e8a0a0;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 14px;
+}
 .card{
 
     width:400px;
@@ -278,7 +287,11 @@ required>
 <input type="email" name="email" required placeholder="enter your email">
 </div>
 
-
+{% if error %}
+<div class="error-message">
+    {{ error }}
+</div>
+{% endif %}
 <button type="submit">
 Enter the Kingdom
 </button>
