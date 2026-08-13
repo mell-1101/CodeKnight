@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About · CodeKnight</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --stone:#1C1917;
+    --card:#2A2521;
+    --card-hi:#332D28;
+    --line:rgba(201,151,75,.15);
+    --bronze:#C9974B;
+    --torch:#D9752D;
+    --success:#5A7A5A;
+    --danger:#8B2E2E;
+    --amber:#B08A3E;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:var(--stone);
+    background-image:
+        radial-gradient(ellipse 900px 500px at 20% -10%, rgba(217,117,45,.08), transparent),
+        radial-gradient(ellipse 700px 500px at 100% 20%, rgba(201,151,75,.06), transparent);
+    color:#f4efe7;
+    font-family:'Inter',sans-serif;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+::selection{
+    background:var(--torch);
+    color:white;
+}
+
+
+header{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    backdrop-filter:blur(12px);
+    background:rgba(28,25,23,.92);
+    border-bottom:1px solid var(--line);
+    z-index:100;
+}
+.profile_badge{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    background:#2A2521;
+    border:1px solid rgba(201,151,75,.15);
+    padding:6px 16px 6px 6px;
+    border-radius:30px;
+    font-family:'Inter',sans-serif;
+    text-decoration:none;
+    color:inherit;
+    cursor:pointer;
+    transition:.2s;
+}
+.profile_badge:hover{
+    border-color:#C9974B;
+    background:#332D28;
+}
+
+.profile_badge .avatar{
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#D9752D,#C9974B);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:"Cinzel",serif;
+    font-weight:700;
+    font-size:.95rem;
+    color:#1C1917;
+    flex-shrink:0;
+}
+
+.profile_badge .info{
+    display:flex;
+    flex-direction:column;
+    line-height:1.2;
+}
+
+.profile_badge .info b{
+    font-size:.88rem;
+    color:#f4efe7;
+    transition:.2s;
+}
+
+.profile_badge:hover .info b{
+    color:#C9974B;
+}
+
+.profile_badge .info span{
+    font-size:.7rem;
+    color:#9b9288;
+    font-family:'JetBrains Mono',monospace;
+}
+
+nav{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 20px;
+}
+
+.logo{
+    font-family:"Cinzel",serif;
+    font-size:1.6rem;
+    color:var(--bronze);
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.logo span{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.65rem;
+    color:#9b9288;
+    border:1px solid var(--line);
+    padding:2px 6px;
+    border-radius:5px;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+    align-items:center;
+}
+
+nav li{
+    color:#d9d1c8;
+    font-size:.95rem;
+    transition:.2s;
+}
+
+nav li.active{
+    color:var(--bronze);
+}
+
+nav li:hover{
+    color:var(--bronze);
+}
+
+.nav-login{
+    border:1px solid var(--bronze);
+    padding:8px 16px;
+    border-radius:8px;
+    color:var(--bronze) !important;
+}
+
+.nav-login:hover{
+    background:var(--bronze);
+    color:var(--stone) !important;
+}
+
+/* ---------- hero ---------- */
+
+.hero{
+    max-width:760px;
+    margin:auto;
+    text-align:center;
+    padding:150px 20px 30px;
+}
+
+.eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.8rem;
+    color:var(--torch);
+    letter-spacing:.08em;
+    margin-bottom:16px;
+    display:inline-block;
+}
+
+.eyebrow::before{
+    content:"whoami ";
+    color:#7a7168;
+}
+
+.hero h1{
+    font-family:"Cinzel",serif;
+    font-size:2.9rem;
+    color:var(--bronze);
+    margin-bottom:20px;
+    line-height:1.2;
+}
+
+.hero p{
+    color:#c6beb5;
+    line-height:1.8;
+    font-size:1.08rem;
+}
+
+
+
+section{
+    max-width:1100px;
+    margin:auto;
+    padding:80px 20px;
+}
+
+.section-tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.8rem;
+    color:var(--torch);
+    text-align:center;
+    display:block;
+    margin-bottom:10px;
+    letter-spacing:.05em;
+}
+
+.section-title{
+    text-align:center;
+    font-family:"Cinzel",serif;
+    color:var(--bronze);
+    margin-bottom:16px;
+    font-size:2.1rem;
+}
+
+.section-sub{
+    text-align:center;
+    color:#9b9288;
+    max-width:520px;
+    margin:0 auto 55px;
+    line-height:1.6;
+}
+
+
+
+.story{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.story-copy p{
+    color:#c6beb5;
+    line-height:1.8;
+    margin-bottom:18px;
+}
+
+.story-copy p:last-child{
+    margin-bottom:0;
+}
+
+.terminal{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    font-family:'JetBrains Mono',monospace;
+    font-size:.85rem;
+}
+
+.terminal-bar{
+    background:var(--card-hi);
+    padding:10px 16px;
+    display:flex;
+    gap:8px;
+    border-bottom:1px solid var(--line);
+}
+
+.dot{
+    width:11px;
+    height:11px;
+    border-radius:50%;
+}
+
+.dot:nth-child(1){background:#8B2E2E;}
+.dot:nth-child(2){background:#B08A3E;}
+.dot:nth-child(3){background:#5A7A5A;}
+
+.terminal-body{
+    padding:22px;
+    line-height:1.9;
+    color:#c6beb5;
+}
+
+.terminal-body .g{color:#8fae8f;}
+.terminal-body .b{color:var(--bronze);}
+.terminal-body .t{color:var(--torch);}
+.terminal-body .dim{color:#6f665d;}
+
+
+
+.timeline{
+    position:relative;
+    max-width:640px;
+    margin:auto;
+    padding-left:26px;
+    border-left:2px solid var(--line);
+}
+
+.tl-item{
+    position:relative;
+    padding-bottom:40px;
+}
+
+.tl-item:last-child{
+    padding-bottom:0;
+}
+
+.tl-item::before{
+    content:"";
+    position:absolute;
+    left:-32px;
+    top:4px;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:var(--torch);
+    border:3px solid var(--stone);
+    box-shadow:0 0 0 2px var(--line);
+}
+
+.tl-item .tl-date{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.75rem;
+    color:var(--torch);
+    margin-bottom:6px;
+    display:block;
+}
+
+.tl-item h3{
+    color:var(--bronze);
+    font-size:1.05rem;
+    margin-bottom:8px;
+}
+
+.tl-item p{
+    color:#9b9288;
+    font-size:.9rem;
+    line-height:1.6;
+}
+
+
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:26px;
+}
+
+.card{
+    background:var(--card);
+    padding:30px;
+    border-radius:16px;
+    border:1px solid var(--line);
+    transition:.25s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    border-color:var(--bronze);
+}
+
+.card h3{
+    color:var(--bronze);
+    margin-bottom:12px;
+    font-size:1.15rem;
+}
+
+.card p{
+    color:#c6beb5;
+    line-height:1.6;
+    font-size:.95rem;
+}
+
+
+
+.builder{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:50px;
+    display:flex;
+    gap:36px;
+    align-items:center;
+}
+
+.builder-avatar{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--torch),var(--bronze));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:"Cinzel",serif;
+    font-weight:700;
+    font-size:2rem;
+    color:var(--stone);
+    flex-shrink:0;
+}
+
+.builder-copy h3{
+    font-family:"Cinzel",serif;
+    color:var(--bronze);
+    font-size:1.4rem;
+    margin-bottom:6px;
+}
+
+.builder-copy .role{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.8rem;
+    color:#9b9288;
+    margin-bottom:14px;
+    display:block;
+}
+
+.builder-copy p{
+    color:#c6beb5;
+    line-height:1.7;
+    font-size:.95rem;
+    margin-bottom:16px;
+}
+
+.builder-links{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.social-chip{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.8rem;
+    border:1px solid var(--line);
+    padding:8px 16px;
+    border-radius:8px;
+    color:#c6beb5;
+    transition:.2s;
+}
+
+.social-chip:hover{
+    border-color:var(--bronze);
+    color:var(--bronze);
+}
+
+
+
+.cta{
+    text-align:center;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:70px 30px;
+    margin:0 auto 90px;
+    max-width:1100px;
+}
+
+.cta h2{
+    font-family:"Cinzel",serif;
+    color:var(--bronze);
+    font-size:2rem;
+    margin-bottom:16px;
+}
+
+.cta p{
+    color:#c6beb5;
+    margin-bottom:30px;
+}
+
+.btn{
+    padding:14px 32px;
+    border-radius:10px;
+    font-weight:600;
+    transition:.25s;
+    font-size:.95rem;
+    display:inline-block;
+}
+
+.primary{
+    background:var(--torch);
+    color:white;
+}
+
+.primary:hover{
+    background:#e8843b;
+    transform:translateY(-2px);
+}
+
+
+
+footer{
+    border-top:1px solid var(--line);
+    padding:30px 20px;
+    text-align:center;
+    color:#7a7168;
+    font-size:.82rem;
+}
+
+@media(max-width:820px){
+
+.hero h1{
+    font-size:2.2rem;
+}
+
+nav ul{
+    display:none;
+}
+
+.story{
+    grid-template-columns:1fr;
+}
+
+.builder{
+    flex-direction:column;
+    text-align:center;
+    padding:40px 30px;
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+
+<nav>
+
+<div class="logo">⚔ CodeKnight <span>v0.4</span></div>
+
+<ul>
+<li><a href="{{url_for('landing')}}">Home</a></li>
+<li><a href="{{url_for('quests')}}">Quests</a></li>
+<li><a href="{{url_for('contact_us')}}">contact us</a></li>
+{% if username %}
+    <li><a href="{{url_for('user_dashboard')}}" class="profile_badge">{{username}}</a></li>
+{%else%}
+    <li><a href="{{url_for('login')}}" class="nav-login">Log in</a></li>
+{% endif %}
+
+</ul>
+
+
+</nav>
+
+</header>
+
+<div class="hero">
+<span class="eyebrow">the person behind the sword icon</span>
+<h1>I got tired of habit trackers that felt like homework.</h1>
+<p>So I built one out of the thing I already do every day — write code — and turned it into something that felt less like a chore and more like a save file.</p>
+</div>
+
+<section>
+
+<div class="story">
+
+<div class="story-copy">
+<p>CodeKnight started as a weekend script that read my own commit history and printed a "level" to the terminal. It was dumb, but it worked — I started committing more often just to watch the number go up.</p>
+<p>It's still just me building it, in the evenings, between actual client work. That's on purpose — I'd rather ship something small and honest than something big and generic.</p>
+</div>
+
+<div class="terminal">
+<div class="terminal-bar">
+<div class="dot"></div><div class="dot"></div><div class="dot"></div>
+</div>
+<div class="terminal-body">
+<div><span class="dim">$</span> whoami</div>
+<div><span class="b">one developer, too many side projects</span></div>
+<div><span class="dim">$</span> cat ./philosophy.txt</div>
+<div><span class="g">→</span> small, honest, built in public</div>
+<div><span class="dim">$</span> uptime</div>
+<div><span class="t">shipping since early 2026</span></div>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<span class="section-tag">the log</span>
+<h2 class="section-title">How We Got Here</h2>
+<p class="section-sub">No investors, no roadmap slides — just a rough timeline of what actually happened.</p>
+
+<div class="timeline">
+
+<div class="tl-item">
+
+<h3>A weekend script, an idea</h3>
+<p>i wanted to build an app for my own use , needed a habbit tracker too</p>
+</div>
+
+<div class="tl-item">
+
+<h3>started coding and found out it can help others beside me </h3>
+<p>Wrapped the script in a basic web page so people could connect their own repos without cloning anything.</p>
+</div>
+
+<div class="tl-item">
+
+<h3>Quests, streaks, and a real database</h3>
+<p>Replaced the flat file with a proper backend and added  quests — the part people actually stuck around for.</p>
+</div>
+
+<div class="tl-item">
+<span class="tl-date">NOW</span>
+<h3>Public beta, still one person deep</h3>
+<p>i wish this can help a lot of devs , or Knights they say :D</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<span class="section-tag">what I actually believe</span>
+<h2 class="section-title">Principles, Not a Mission Statement</h2>
+<p class="section-sub">The kind of things I check myself against before shipping a feature.</p>
+
+<div class="grid">
+
+<div class="card">
+<h3>⚔ Real work, not busywork</h3>
+<p>XP should track things you'd be doing anyway — commits, fixes, reviews. Never gamify effort you wouldn't otherwise put in.</p>
+</div>
+
+<div class="card">
+<h3>🔒 Your code stays yours</h3>
+<p>CodeKnight reads commit metadata, never file contents. Local mode exists for anyone who'd rather not sync at all.</p>
+<p>privacy matters</p>
+</div>
+
+<div class="card">
+<h3> Slow and honest over fast and hollow</h3>
+<p>I'd rather ship one feature people actually use than five that look good in a changelog and get abandoned.</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<span class="section-tag">who's building this</span>
+<h2 class="section-title">Just One brave Knight, So Far</h2>
+
+<div class="builder">
+
+<div class="builder-avatar">A</div>
+
+<div class="builder-copy">
+<h3>amir godarzy </h3>
+<span class="role">Founder, developer, and part time adventurer</span>
+<p>Backend by day, this by night. Spends too much time arguing with CSS and not enough time actually leveling up in the app he built. try to not choke on caffeine.</p>
+<div class="builder-links">
+<a class="social-chip" href="https://github.com/mell-1101">GitHub</a>
+
+</div>
+</div>
+
+</div>
+
+</section>
+
+<div class="cta">
+<h2>Come build your streak with us.</h2>
+<p>Still in beta, still free, still one commit away from your next level.</p>
+<a href="#" class="btn primary">Start Adventure</a>
+</div>
+
+<footer>
+© 2026 CodeKnight — built solo, one commit at a time.
+</footer>
+
+</body>
+</html>
