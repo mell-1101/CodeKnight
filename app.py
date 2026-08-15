@@ -20,7 +20,8 @@ db = SQLAlchemy(app)
 GITHUB_CLIENT_ID = os.getenv("GITHUB_CLIENT_ID")
 GITHUB_CLIENT_SECRET = os.getenv("GITHUB_CLIENT_SECRET")
 
-app.secret_key = "egyerigyhw9efywegwerjwegwoyhwgwr3gwe5g2y6iyhergeru"
+
+app.secret_key = os.environ["SECRET_KEY"]
 
 
 class User(db.Model):
