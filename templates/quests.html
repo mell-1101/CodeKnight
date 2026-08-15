@@ -49,8 +49,72 @@ a{
     color:white;
 }
 
-/* ---------- header ---------- */
+.delete-form {
+    margin-top: 12px;
+}
 
+.delete-button {
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid var(--danger);
+
+    border-radius: 9px;
+
+    background: transparent;
+
+    color: #d88b8b;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.delete-button:hover {
+    background: var(--danger);
+
+    color: white;
+
+    transform: translateY(-2px);
+}
+
+.edit-button {
+    display: inline-block;
+
+    padding: 9px 16px;
+
+    border: 1px solid rgba(201, 151, 75, 0.4);
+
+    border-radius: 8px;
+
+    background: rgba(201, 151, 75, 0.08);
+
+    color: var(--bronze);
+
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.edit-button:hover {
+    background: var(--bronze);
+
+    color: var(--stone);
+
+    border-color: var(--bronze);
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 4px 12px rgba(201, 151, 75, 0.2);
+}
 header{
     width:100%;
     position:fixed;
@@ -111,7 +175,7 @@ nav li:hover{
     color:var(--bronze);
 }
 
-/* profile badge */
+
 
 .profile_badge{
     display:inline-flex;
@@ -202,7 +266,7 @@ nav li:hover{
     opacity:.9;
 }
 
-/* ---------- sidebar ---------- */
+
 
 .sidebar{
     display:flex;
@@ -245,8 +309,6 @@ nav li:hover{
     margin-bottom:6px;
     letter-spacing:.05em;
 }
-
-/* ---------- main ---------- */
 
 .main{
     display:flex;
@@ -321,7 +383,23 @@ nav li:hover{
     font-size:.72rem;
     color:var(--bronze);
 }
+.quest-card {
+    cursor: pointer;
 
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.quest-card:hover {
+    transform: translateY(-5px);
+
+    border-color: rgba(201, 151, 75, 0.6);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.35);
+}
 .overview-text b{
     display:block;
     font-size:.95rem;
@@ -338,7 +416,7 @@ nav li:hover{
     font-family:'JetBrains Mono',monospace;
 }
 
-/* filter tabs */
+
 
 .tabs{
     display:flex;
@@ -367,7 +445,7 @@ nav li:hover{
     border-bottom:2px solid var(--torch);
 }
 
-/* quest grid */
+
 
 .quest-grid{
     display:grid;
@@ -609,33 +687,82 @@ nav ul{
 
 
 {% for quest in quests %}
-<div class="quest-card">
+
+<div
+    class="quest-card"
+    onclick="window.location.href='{{ url_for('details', quest_id=quest.id) }}'"
+>
+
     <div class="quest-icon">{{ quest.icon }}</div>
+
     <span class="diff">{{ quest.difficulty }}</span>
 
     <h3>{{ quest.title }}</h3>
+
     <p>{{ quest.description }}</p>
 
-{% if quest.id in completed_ids %}
 
-<button class="completed-btn" disabled>
-    ✅ Completed
-</button>
+    <a
+        href="{{ url_for('edit', quest_id=quest.id) }}"
+        class="edit-button"
+        onclick="event.stopPropagation();"
+    >
+        Edit
+    </a>
 
-{% else %}
 
-<a href="{{ url_for('completed_quests', quest_id=quest.id) }}">
-    <button class="complete-btn">
-        Complete Quest
-    </button>
-</a>
+    <form
+        method="POST"
+        action="{{ url_for('delete', quest_id=quest.id) }}"
+        onsubmit="return confirm('Are you sure you want to delete this quest?');"
+        onclick="event.stopPropagation();"
+    >
 
-{% endif %}
-</a>
+        <button
+            type="submit"
+            class="delete-button"
+        >
+            Delete Quest
+        </button>
+
+    </form>
+
+
+    {% if quest.id in completed_ids %}
+
+        <button
+            class="completed-btn"
+            disabled
+            onclick="event.stopPropagation();"
+        >
+            ✅ Completed
+        </button>
+
+
+    {% else %}
+
+        <a
+            href="{{ url_for('completed_quests', quest_id=quest.id) }}"
+            onclick="event.stopPropagation();"
+        >
+
+            <button class="complete-btn">
+                Complete Quest
+            </button>
+
+        </a>
+
+    {% endif %}
+
 </div>
+
+
 {% if not quest %}
+
     <p>{there are no quests yet}</p>
+
 {% endif %}
+
 {% endfor %}
 
 

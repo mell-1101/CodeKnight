@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ quest.title }} · CodeKnight</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        :root {
+            --stone: #1C1917;
+            --card: #2A2521;
+            --bronze: #C9974B;
+            --torch: #D9752D;
+            --success: #5A7A5A;
+            --danger: #8B2E2E;
+
+            --text: #F5F1EC;
+            --muted: #AFA69D;
+
+            --border: rgba(201, 151, 75, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            font-family: Inter, sans-serif;
+
+            color: var(--text);
+
+            background:
+                linear-gradient(
+                    rgba(28, 25, 23, 0.90),
+                    rgba(28, 25, 23, 0.96)
+                ),
+                url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=80");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 40px 20px;
+        }
+
+
+
+        .quest-details {
+
+            width: 700px;
+            max-width: 100%;
+
+            padding: 45px;
+
+            position: relative;
+
+            background: rgba(42, 37, 33, 0.95);
+
+            border: 1px solid var(--border);
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 15px 45px rgba(0, 0, 0, 0.5);
+
+            backdrop-filter: blur(10px);
+
+            overflow: hidden;
+        }
+
+        .quest-details::before {
+
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            top: 30px;
+            bottom: 30px;
+
+            width: 4px;
+
+            background: var(--torch);
+
+            border-radius: 0 5px 5px 0;
+        }
+
+
+
+        .quest-header {
+
+            text-align: center;
+
+            margin-bottom: 30px;
+        }
+
+        .quest-icon {
+
+            font-size: 60px;
+
+            margin-bottom: 15px;
+        }
+
+        .difficulty {
+
+            display: inline-block;
+
+            padding: 6px 13px;
+
+            margin-bottom: 15px;
+
+            border-radius: 20px;
+
+            background: rgba(217, 117, 45, 0.12);
+
+            border: 1px solid rgba(217, 117, 45, 0.25);
+
+            color: var(--torch);
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            text-transform: uppercase;
+        }
+
+        h1 {
+
+            font-family: Cinzel, serif;
+
+            color: var(--bronze);
+
+            font-size: 36px;
+
+            line-height: 1.3;
+
+            margin-bottom: 12px;
+        }
+
+
+
+        .description {
+
+            color: var(--muted);
+
+            font-size: 15px;
+
+            line-height: 1.8;
+
+            text-align: center;
+
+            margin-bottom: 35px;
+        }
+
+
+
+        .stats {
+
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 15px;
+
+            margin-bottom: 25px;
+        }
+
+        .stat {
+
+            padding: 20px;
+
+            text-align: center;
+
+            background: #1f1b18;
+
+            border: 1px solid rgba(201, 151, 75, 0.15);
+
+            border-radius: 12px;
+        }
+
+        .stat-label {
+
+            display: block;
+
+            color: var(--muted);
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            margin-bottom: 8px;
+
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+
+            color: var(--bronze);
+
+            font-size: 17px;
+
+            font-weight: 600;
+        }
+
+
+
+        .quest-info {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 25px;
+
+            margin-bottom: 30px;
+
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+        .info strong {
+
+            color: var(--bronze);
+        }
+
+
+
+        .actions {
+
+            display: flex;
+
+            gap: 12px;
+        }
+
+        .button {
+
+            flex: 1;
+
+            padding: 13px;
+
+            border-radius: 9px;
+
+            text-align: center;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+        }
+
+        .back-button {
+
+            background: transparent;
+
+            border: 1px solid #514b46;
+
+            color: var(--muted);
+        }
+
+        .back-button:hover {
+
+            border-color: var(--bronze);
+
+            color: var(--bronze);
+        }
+
+        .edit-button {
+
+            background: var(--torch);
+
+            color: white;
+        }
+
+        .edit-button:hover {
+
+            background: #eb8439;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 5px 15px rgba(217, 117, 45, 0.25);
+        }
+
+
+
+        @media (max-width: 650px) {
+
+            .quest-details {
+                padding: 35px 25px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .quest-info {
+                flex-direction: column;
+
+                align-items: center;
+
+                gap: 8px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="quest-details">
+
+
+
+        <div class="quest-header">
+
+            <div class="quest-icon">
+                {{ quest.icon }}
+            </div>
+
+            <span class="difficulty">
+                {{ quest.difficulty }}
+            </span>
+
+            <h1>
+                {{ quest.title }}
+            </h1>
+
+        </div>
+
+
+
+
+        <p class="description">
+            {{ quest.description }}
+        </p>
+
+
+
+        <div class="stats">
+
+            <div class="stat">
+
+                <span class="stat-label">
+                    XP Reward
+                </span>
+
+                <span class="stat-value">
+                    +{{ quest.xp_reward }} XP
+                </span>
+
+            </div>
+
+
+            <div class="stat">
+
+                <span class="stat-label">
+                    Coin Reward
+                </span>
+
+                <span class="stat-value">
+                    +{{ quest.coin_reward }} 🪙
+                </span>
+
+            </div>
+
+
+            <div class="stat">
+
+                <span class="stat-label">
+                    Repeatable
+                </span>
+
+                <span class="stat-value">
+
+                    {% if quest.repeatable %}
+                        Yes
+                    {% else %}
+                        No
+                    {% endif %}
+
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="quest-info">
+
+            <div class="info">
+                <strong>Quest ID:</strong>
+                {{ quest.id }}
+            </div>
+
+            <div class="info">
+                <strong>Created:</strong>
+                {{ quest.created_at }}
+            </div>
+
+        </div>
+
+
+
+        <div class="actions">
+
+            <a
+                href="{{ url_for('user_dashboard') }}"
+                class="button back-button"
+            >
+                ← Back
+            </a>
+
+
+            <a
+                href="{{ url_for('edit', quest_id=quest.id) }}"
+                class="button edit-button"
+            >
+                ✎ Edit Quest
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
