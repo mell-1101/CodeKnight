@@ -153,8 +153,7 @@ def login():
         session["user_id"] = user.id
         session["username"] = user.username
 
-        if user.username == "admin":
-            return render_template("admin_dashboard.html")
+        
         return redirect("user_dashboard")
 
     return render_template("login.html")
@@ -173,7 +172,9 @@ def register():
                         password=hashpass,
                         email=email,
                         nickname=nickname)
-
+            existing_user=User.query.filter_by(username=username).first()
+            if existing_user:
+                return render_template("sign_in.html",error="username is already taken or the email is already used")
             db.session.add(user)
             db.session.commit()
             return render_template("success.html")
@@ -274,9 +275,7 @@ def user_dashboard():
     )
 
 
-@app.route("/admin_dashboard")
-def admin_dashboard():
-    pass
+
 
 @app.route("/add_quest",methods=["POST","GET"])
 def add_quest():
@@ -311,10 +310,11 @@ def add_quest():
     
 @app.route("/contact_us")
 def contact_us():
-    return render_template("contact_us.html")
+    username=session.get("username")
+    return render_template("contact_us.html",username=username)
 @app.route("/quests", methods=["POST", "GET"])
 def quests():
-
+    
     if "user_id" not in session:
         return redirect(url_for("login"))
 
@@ -444,17 +444,38 @@ def completed_quests(quest_id):
 
 
 
-@app.route("/Daily")
-def Daily():
-    pass
 
-@app.route("/repetitive")
-def repetitive():
-     return render_template("repetitive.html")
+@app.route("/quest/edit/<int:quest_id>", methods=["GET", "POST"])
+def edit(quest_id):
+
+    quest = Quest.query.get_or_404(quest_id)
+
+    if request.method == "POST":
+
+        quest.title = request.form["title"]
+        quest.description = request.form["description"]
+        quest.xp_reward = request.form["xp_reward"]
+        quest.coin_reward = request.form["coin_reward"]
+
+        db.session.commit()
+
+        return redirect(url_for("quests"))
+
+    return render_template(
+        "edit.html",
+        quest=quest
+    )
+@app.route("/quest/delete/<int:quest_id>",methods=["GET","POST"])
+def delete(quest_id):
+    quest=Quest.query.get_or_404(quest_id)
+    db.session.delete(quest)
+    db.session.commit()
+    return redirect(url_for("quests"))
 
 @app.route("/About_us")
 def about_us():
-     return render_template("about_us.html")
+     username=session.get("username")
+     return render_template("about_us.html",username=username)
 
 
 @app.route("/github/login")
@@ -512,10 +533,18 @@ def github_callback():
 
     db.session.commit()
 
-    return f"GitHub connected as {github_username}!"
+    return render_template("github_Acted.html",github_username=github_username)
 
 
+@app.route("/quest/<int:quest_id>")
+def quest_details(quest_id):
 
+    quest = Quest.query.get_or_404(quest_id)
+
+    return render_template(
+        "details.html",
+        quest=quest
+    )
 
 @app.route("/github/repos")
 def github_repos():
@@ -543,7 +572,10 @@ def select_repo(repo_name):
 
     db.session.commit()
 
-    return f"CodeKnight is now tracking: {repo_name}"
+    return render_template(
+        "repo_selected.html",
+        repo_name=repo_name
+    )
 
 @app.route("/github/commits")
 def github_commits():
