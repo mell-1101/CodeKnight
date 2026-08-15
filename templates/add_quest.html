@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Add Quest · CodeKnight Admin</title>
+<title>Add Quest · CodeKnight </title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -636,9 +636,17 @@ nav ul{
 <div class="logo">⚔ CodeKnight </div>
 
 <ul>
+
 <a href="{{url_for('landing')}}"><li>Home</li></a>
 <a href="{{url_for('quests')}}"><li>Quests</li></a>
-<li class="active"> Add Quests</li>
+<a href="{{url_for('about_us')}}"><li>About us</li></a>
+<a href="{{url_for('contact_us')}}"><li>Contact us</li></a>
+<a
+    href="{{url_for('log_out')}}"
+    style="color:red;"
+>
+    logout
+</a>
 
 </ul>
 
@@ -661,11 +669,12 @@ nav ul{
 <a href="{{url_for('user_dashboard')}}" class="side-link">🏠 Overview</a>
 <a href="{{url_for('add_quest')}}" class="side-link active">Add Quests</a>
 <a href="{{url_for('quests')}}" class="side-link">🔥 Quests</a>
-<a href="#" class="side-link">📈 Activity</a>
-
+<a href="{{url_for('github_sync')}}" class="side-link">📈 resync</a>
+<a href="{{url_for('github_login')}}" class="side-link">Connect to github</a>
 
 <div class="side-divider"></div>
 
+<a href="{{url_for('github_repos')}}" class="side-link"> Connected repos</a>
 
 
 </aside>
