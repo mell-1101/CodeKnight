@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GitHub Contributions · CodeKnight</title>
+</head>
+
+<body>
+
+    <h1>My Contributions</h1>
+
+    {% if commits %}
+
+        {% for commit in commits %}
+
+            <div class="commit">
+
+                <h2>
+                    {{ commit.commit.message }}
+                </h2>
+
+                <p>
+                    {{ commit.commit.author.date }}
+                </p>
+
+                <p>
+                    {{ commit.sha }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No commits found.</p>
+
+    {% endif %}
+
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Repository Selected · CodeKnight</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --stone: #1C1917;
+            --card: #2A2521;
+            --bronze: #C9974B;
+            --torch: #D9752D;
+            --success: #5A7A5A;
+            --text: #F5F1EC;
+            --muted: #AFA69D;
+            --border: rgba(201, 151, 75, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-family: Inter, sans-serif;
+
+            color: var(--text);
+
+            background:
+                linear-gradient(
+                    rgba(28, 25, 23, 0.9),
+                    rgba(28, 25, 23, 0.96)
+                ),
+                url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=80");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card {
+
+            width: 500px;
+            max-width: 90%;
+
+            padding: 45px;
+
+            text-align: center;
+
+            background: rgba(42, 37, 33, 0.95);
+
+            border: 1px solid var(--border);
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 15px 45px rgba(0, 0, 0, 0.5);
+
+            backdrop-filter: blur(10px);
+        }
+
+        .icon {
+
+            width: 75px;
+            height: 75px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin: 0 auto 25px;
+
+            border-radius: 50%;
+
+            background: rgba(90, 122, 90, 0.15);
+
+            border: 2px solid var(--success);
+
+            color: #8db08d;
+
+            font-size: 35px;
+        }
+
+        h1 {
+
+            font-family: Cinzel, serif;
+
+            color: var(--bronze);
+
+            font-size: 30px;
+
+            margin-bottom: 12px;
+        }
+
+        .message {
+
+            color: var(--muted);
+
+            line-height: 1.6;
+
+            margin-bottom: 25px;
+        }
+
+        .repo {
+
+            display: inline-block;
+
+            max-width: 100%;
+
+            padding: 12px 18px;
+
+            margin-bottom: 30px;
+
+            border-radius: 9px;
+
+            background: #1f1b18;
+
+            border: 1px solid rgba(201, 151, 75, 0.2);
+
+            color: var(--bronze);
+
+            font-family: monospace;
+
+            font-size: 15px;
+
+            word-break: break-word;
+        }
+
+        .countdown {
+
+            margin-bottom: 25px;
+
+            color: var(--muted);
+
+            font-size: 14px;
+        }
+
+        #timer {
+
+            color: var(--torch);
+
+            font-weight: 600;
+        }
+
+        .dashboard-button {
+
+            display: inline-block;
+
+            padding: 13px 25px;
+
+            border-radius: 9px;
+
+            background: var(--torch);
+
+            color: white;
+
+            text-decoration: none;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+        }
+
+        .dashboard-button:hover {
+
+            background: #eb8439;
+
+            transform: translateY(-2px);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="card">
+
+        <div class="icon">
+            ✓
+        </div>
+
+        <h1>
+            Repository Selected
+        </h1>
+
+        <p class="message">
+            Your quest begins.
+            CodeKnight is now tracking:
+        </p>
+
+        <div class="repo">
+            {{ repo_name }}
+        </div>
+
+        <p class="countdown">
+            Returning to your dashboard in
+            <span id="timer">10</span>
+            seconds...
+        </p>
+
+        <a
+            href="{{ url_for('user_dashboard') }}"
+            class="dashboard-button"
+        >
+            Return to Dashboard
+        </a>
+
+    </div>
+
+
+    <script>
+
+        let seconds = 10;
+
+        const timer = document.getElementById("timer");
+
+        const countdown = setInterval(function () {
+
+            seconds--;
+
+            timer.textContent = seconds;
+
+            if (seconds <= 0) {
+
+                clearInterval(countdown);
+
+                window.location.href = "{{ url_for('user_dashboard') }}";
+
+            }
+
+        }, 1000);
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Choose Repository · CodeKnight</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --stone: #1C1917;
+            --card: #2A2521;
+            --bronze: #C9974B;
+            --torch: #D9752D;
+            --success: #5A7A5A;
+            --danger: #8B2E2E;
+
+            --text: #F5F1EC;
+            --muted: #AFA69D;
+
+            --border: rgba(201, 151, 75, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            font-family: Inter, sans-serif;
+
+            color: var(--text);
+
+            background:
+                linear-gradient(
+                    rgba(28, 25, 23, 0.90),
+                    rgba(28, 25, 23, 0.96)
+                ),
+                url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=80");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+
+            height: 70px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 50px;
+
+            background: rgba(28, 25, 23, 0.92);
+
+            border-bottom: 1px solid var(--border);
+
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            font-family: Cinzel, serif;
+
+            font-size: 22px;
+            font-weight: 700;
+
+            color: var(--bronze);
+        }
+
+        .logo-icon {
+            font-size: 27px;
+        }
+
+        .back-link {
+
+            color: var(--muted);
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--bronze);
+        }
+
+        /* ================= CONTAINER ================= */
+
+        .container {
+
+            width: 950px;
+            max-width: 92%;
+
+            margin: 55px auto;
+        }
+
+        .header {
+
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+
+            font-family: Cinzel, serif;
+
+            font-size: 38px;
+
+            color: var(--bronze);
+
+            margin-bottom: 10px;
+        }
+
+        .header p {
+
+            color: var(--muted);
+
+            font-size: 15px;
+        }
+
+        /* ================= REPOSITORIES ================= */
+
+        .repositories {
+
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 20px;
+        }
+
+        .repository {
+
+            position: relative;
+
+            display: flex;
+            flex-direction: column;
+
+            min-height: 220px;
+
+            padding: 25px;
+
+            background: rgba(42, 37, 33, 0.94);
+
+            border: 1px solid var(--border);
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.25);
+
+            transition: 0.3s;
+        }
+
+        .repository:hover {
+
+            transform: translateY(-5px);
+
+            border-color: rgba(201, 151, 75, 0.6);
+
+            box-shadow:
+                0 14px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Orange decoration */
+
+        .repository::before {
+
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            top: 20px;
+            bottom: 20px;
+
+            width: 3px;
+
+            background: var(--torch);
+
+            border-radius: 0 5px 5px 0;
+        }
+
+        .repo-icon {
+
+            width: 45px;
+            height: 45px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin-bottom: 18px;
+
+            border-radius: 10px;
+
+            background: rgba(201, 151, 75, 0.1);
+
+            border: 1px solid rgba(201, 151, 75, 0.2);
+
+            font-size: 22px;
+        }
+
+        .repository h2 {
+
+            font-family: Cinzel, serif;
+
+            font-size: 21px;
+
+            color: var(--text);
+
+            margin-bottom: 10px;
+
+            word-break: break-word;
+        }
+
+        .description {
+
+            color: var(--muted);
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+            flex-grow: 1;
+
+            margin-bottom: 20px;
+        }
+
+        /* ================= REPOSITORY INFO ================= */
+
+        .repo-info {
+
+            display: flex;
+
+            align-items: center;
+
+            margin-bottom: 20px;
+
+            color: var(--muted);
+
+            font-size: 13px;
+        }
+
+        .stars {
+
+            display: flex;
+            align-items: center;
+
+            gap: 6px;
+
+            padding: 6px 10px;
+
+            background: rgba(201, 151, 75, 0.08);
+
+            border-radius: 7px;
+
+            color: var(--bronze);
+        }
+
+        /* ================= BUTTON ================= */
+
+        .track-button {
+
+            display: block;
+
+            width: 100%;
+
+            padding: 12px 15px;
+
+            text-align: center;
+
+            text-decoration: none;
+
+            border-radius: 9px;
+
+            background: var(--torch);
+
+            color: white;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: 0.3s;
+        }
+
+        .track-button:hover {
+
+            background: #eb8439;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 5px 15px rgba(217, 117, 45, 0.25);
+        }
+
+        /* ================= EMPTY STATE ================= */
+
+        .empty {
+
+            padding: 70px 30px;
+
+            text-align: center;
+
+            background: rgba(42, 37, 33, 0.94);
+
+            border: 1px solid var(--border);
+
+            border-radius: 16px;
+        }
+
+        .empty-icon {
+
+            font-size: 50px;
+
+            margin-bottom: 18px;
+        }
+
+        .empty h2 {
+
+            font-family: Cinzel, serif;
+
+            color: var(--bronze);
+
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+
+            color: var(--muted);
+
+            font-size: 14px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 750px) {
+
+            .repositories {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                padding: 0 20px;
+            }
+
+            .header h1 {
+                font-size: 30px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <span class="logo-icon">⚔</span>
+
+            CodeKnight
+
+        </div>
+
+        <a href="{{ url_for('user_dashboard') }}" class="back-link">
+            ← Dashboard
+        </a>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+        <div class="header">
+
+            <h1>Choose a Repository</h1>
+
+            <p>
+                Select the repository you want CodeKnight to track.
+            </p>
+
+        </div>
+
+
+        {% if repos %}
+
+            <div class="repositories">
+
+                {% for repo in repos %}
+
+                    <div class="repository">
+
+                        <div class="repo-icon">
+                            ⚔
+                        </div>
+
+                        <h2>
+                            {{ repo.name }}
+                        </h2>
+
+                        <p class="description">
+                            {{ repo.description or "No description" }}
+                        </p>
+
+                        <div class="repo-info">
+
+                            <div class="stars">
+                                ⭐ {{ repo.stargazers_count }} stars
+                            </div>
+
+                        </div>
+
+                        <a
+                            href="{{ url_for('select_repo', repo_name=repo.name) }}"
+                            class="track-button"
+                        >
+                            Track this repository
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty">
+
+                <div class="empty-icon">
+                    ⚔
+                </div>
+
+                <h2>
+                    No Repositories Found
+                </h2>
+
+                <p>
+                    There are no repositories available to track.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </main>
+
+</body>
+
+</html>

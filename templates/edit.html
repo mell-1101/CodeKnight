@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Quest · CodeKnight</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --stone: #1C1917;
+            --card: #2A2521;
+            --bronze: #C9974B;
+            --torch: #D9752D;
+
+            --text: #F5F1EC;
+            --muted: #AFA69D;
+
+            --border: rgba(201, 151, 75, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-family: Inter, sans-serif;
+
+            color: var(--text);
+
+            background:
+                linear-gradient(
+                    rgba(28, 25, 23, 0.90),
+                    rgba(28, 25, 23, 0.96)
+                ),
+                url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=80");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+
+            padding: 40px 20px;
+        }
+
+
+        .card {
+
+            width: 520px;
+            max-width: 100%;
+
+            padding: 40px;
+
+            background: rgba(42, 37, 33, 0.95);
+
+            border: 1px solid var(--border);
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 15px 45px rgba(0, 0, 0, 0.5);
+
+            backdrop-filter: blur(10px);
+
+            position: relative;
+        }
+
+
+        .card::before {
+
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            top: 25px;
+            bottom: 25px;
+
+            width: 3px;
+
+            background: var(--torch);
+
+            border-radius: 0 5px 5px 0;
+        }
+
+        
+
+        .header {
+
+            text-align: center;
+
+            margin-bottom: 32px;
+        }
+
+        .icon {
+
+            font-size: 38px;
+
+            margin-bottom: 12px;
+        }
+
+        .header h1 {
+
+            font-family: Cinzel, serif;
+
+            color: var(--bronze);
+
+            font-size: 30px;
+
+            margin-bottom: 8px;
+        }
+
+        .header p {
+
+            color: var(--muted);
+
+            font-size: 14px;
+        }
+
+        
+
+        .input-group {
+
+            margin-bottom: 22px;
+        }
+
+        label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: var(--bronze);
+
+            font-size: 14px;
+
+            font-weight: 600;
+        }
+
+        input,
+        textarea {
+
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border-radius: 9px;
+
+            border: 1px solid #514b46;
+
+            background: #1f1b18;
+
+            color: var(--text);
+
+            font-family: Inter, sans-serif;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+        input:focus,
+        textarea:focus {
+
+            outline: none;
+
+            border-color: var(--torch);
+
+            box-shadow:
+                0 0 12px rgba(217, 117, 45, 0.25);
+        }
+
+        textarea {
+
+            min-height: 130px;
+
+            resize: vertical;
+
+            line-height: 1.6;
+        }
+
+        
+
+        .rewards {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 15px;
+        }
+
+        
+
+        .actions {
+
+            display: flex;
+
+            gap: 12px;
+
+            margin-top: 30px;
+        }
+
+        button,
+        .cancel {
+
+            flex: 1;
+
+            padding: 13px;
+
+            border-radius: 9px;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            text-align: center;
+
+            cursor: pointer;
+
+            text-decoration: none;
+
+            transition: 0.3s;
+        }
+
+        button {
+
+            border: none;
+
+            background: var(--torch);
+
+            color: white;
+        }
+
+        button:hover {
+
+            background: #eb8439;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 5px 15px rgba(217, 117, 45, 0.25);
+        }
+
+        .cancel {
+
+            border: 1px solid #514b46;
+
+            background: transparent;
+
+            color: var(--muted);
+        }
+
+        .cancel:hover {
+
+            border-color: var(--bronze);
+
+            color: var(--bronze);
+        }
+
+        
+
+        @media (max-width: 550px) {
+
+            .card {
+                padding: 30px 25px;
+            }
+
+            .rewards {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="card">
+
+        <div class="header">
+
+            <div class="icon">
+                ⚔
+            </div>
+
+            <h1>
+                Edit Quest
+            </h1>
+
+            <p>
+                Refine the details of your quest.
+            </p>
+
+        </div>
+
+
+        <form method="POST">
+
+            
+
+            <div class="input-group">
+
+                <label for="title">
+                    Quest Title
+                </label>
+
+                <input
+                    id="title"
+                    type="text"
+                    name="title"
+                    value="{{ quest.title }}"
+                    placeholder="Enter quest title"
+                    required
+                >
+
+            </div>
+
+
+           
+
+            <div class="input-group">
+
+                <label for="description">
+                    Description
+                </label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    placeholder="Describe the quest..."
+                    required
+                >{{ quest.description }}</textarea>
+
+            </div>
+
+
+            
+
+            <div class="rewards">
+
+                <div class="input-group">
+
+                    <label for="xp_reward">
+                        XP Reward
+                    </label>
+
+                    <input
+                        id="xp_reward"
+                        type="number"
+                        name="xp_reward"
+                        value="{{ quest.xp_reward }}"
+                        min="0"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="coin_reward">
+                        Coin Reward
+                    </label>
+
+                    <input
+                        id="coin_reward"
+                        type="number"
+                        name="coin_reward"
+                        value="{{ quest.coin_reward }}"
+                        min="0"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            
+
+            <div class="actions">
+
+                <a
+                    href="{{ url_for('user_dashboard') }}"
+                    class="cancel"
+                >
+                    Cancel
+                </a>
+
+                <button type="submit">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>
