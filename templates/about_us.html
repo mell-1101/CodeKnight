@@ -546,7 +546,8 @@ nav ul{
 
 <ul>
 <li><a href="{{url_for('landing')}}">Home</a></li>
-<li><a href="{{url_for('quests')}}">Quests</a></li>
+<li><a href="{{url_for('landing')}}" class="active">About us </a></li>
+
 <li><a href="{{url_for('contact_us')}}">contact us</a></li>
 {% if username %}
     <li><a href="{{url_for('user_dashboard')}}" class="profile_badge">{{username}}</a></li>
